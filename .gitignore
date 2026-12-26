@@ -1,0 +1,6 @@
+node_modules/
+out/
+.blood/
+.blood-cache/
+*.wasm
+.DS_Store
