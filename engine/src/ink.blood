@@ -1,0 +1,44 @@
+namespace blameframe
+
+// Four consecutive, aligned RGBA images, one u32 per pixel. Each comparison
+// is equality only, so memory byte order does not affect the result.
+// Input order: normal, no text, no obstruction, neither text nor obstruction.
+@export("bf_ink")
+pub fn ink(planes: [u32], mut result: [u32]) -> u32 {
+    if planes.len % 4 != 0 || result.len < 3 { return 1 }
+    let n = planes.len / 4
+    let expected: u32 = 0
+    let visible: u32 = 0
+    let altered = false
+    for i: u64 in 0..n {
+        let normal = planes[i]
+        let paper = planes[i + n]
+        let clear = planes[i + 2 * n]
+        let blank = planes[i + 3 * n]
+        let seen = normal != paper
+        let reference = clear != blank
+        if seen { visible += 1 }
+        if reference { expected += 1 }
+        if (seen || reference) && (normal != clear || paper != blank) { altered = true }
+    }
+    result[0] = 0
+    result[1] = expected
+    result[2] = visible
+    if expected == 0 { return 0 }
+    if visible == 0 { result[0] = 2 }
+    else if !altered { result[0] = 1 }
+    0
+}
+
+// Keep both exports in the freestanding module and publish the ABI version.
+@export("bf_version")
+pub fn root(probe: u32) -> u32 {
+    if probe == 1 {
+        let row: [u32; 3] = [1u32, 1u32, 0u32]
+        let pixels: [u32; 4] = [0u32, 1u32, 0u32, 1u32]
+        let result: [u32; 11] = [0u32; 11]
+        let _ = history(row, mut result)
+        let _ = ink(pixels, mut result)
+    }
+    1
+}
