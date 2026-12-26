@@ -33,7 +33,7 @@ figure .row{margin-top:8px}
 aside{display:flex;flex-direction:column;gap:12px;padding:4px 0}
 #answer{display:grid;gap:8px}
 #targets{display:flex;gap:7px;flex-wrap:wrap}
-#events{display:grid;gap:6px}
+#events{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 #events button{display:flex;justify-content:space-between;gap:5px;align-items:center}
 #events code{font-size:12px}
 #pixel{font-size:14px;color:#424e50;padding-top:12px;border-top:1px solid var(--line)}
@@ -56,20 +56,31 @@ footer{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
 details{color:var(--slate);font-size:13px;overflow-wrap:anywhere}
 summary{cursor:pointer}
 @media(max-width:740px){main{padding:0 16px 40px}.grid,.pair{grid-template-columns:1fr;gap:12px}#strip{grid-template-columns:repeat(3,minmax(0,1fr))}header{font-size:13px}aside{gap:10px}}
+#strip small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#notice{color:var(--fail);font-weight:600}
+#notice:not(:empty){padding-top:15px}
+#message,figcaption,#events button{overflow-wrap:anywhere;max-width:100%}
+#events button{min-width:0}
+#events button .swatch{width:1rem;height:1rem;border:1px solid #8a9294;border-radius:3px;flex:none}
+.grid figure,.pair figure{min-width:0}
+@media(max-width:740px){header .row code{font-size:11px}#strip button{padding:8px}}
 </style>
 </head>
 <body>
 <main>
-<header><strong><i aria-hidden="true"></i>BlameFrame</strong><code>Northline &nbsp; /ticket &nbsp; · &nbsp; Fixture</code></header>
-<h1>Where did the fare go?</h1>
-<p>Click the booking button to trace a pixel. Pick the fare to trace when it disappeared.</p>
+<header><strong><i aria-hidden="true"></i>BlameFrame</strong><div class="row"><code id="source">Northline · /ticket</code>
+<button id="restore" hidden>Load example</button><button id="import">Open PNGs</button>
+<input type="file" accept="image/png" multiple hidden id="files"></div></header>
+<p id="notice" role="alert"></p>
+<h1 id="title">Where did the fare go?</h1>
+<p id="hint">Click the blue button to trace its last edit. Choose Fare to find the change that hid the price.</p>
 <section class="grid">
 <figure>
 <canvas width="560" height="360" id="shot" aria-label="Ticket screenshot. Click to inspect a pixel or use the target buttons."></canvas>
 <div class="row"><code id="revision"></code><small id="message"></small></div>
 </figure>
 <aside>
-<h2>Inspect the latest build</h2>
+<h2 id="question">Inspect the latest build</h2>
 <div id="targets"></div>
 <div id="answer" aria-live="polite"></div>
 <div id="events"></div>
@@ -80,12 +91,13 @@ summary{cursor:pointer}
 <nav id="strip" aria-label="Inspect revision"></nav>
 <section id="proof"></section>
 <footer><details><summary>How this check works</summary>
-<p>We remove the text ink and compare the changed pixels with an unobstructed reference in the same revision. Partial changes stay unknown. This tests coverage on a static fixture. Human readability and contrast are outside the check.</p>
+<p id="method">We remove the text ink and compare the changed pixels with an unobstructed reference in the same revision. Partial changes stay unknown. This tests coverage on a static fixture. Human readability and contrast are outside the check.</p>
 <p>Blood · WebAssembly · All comparisons run locally.</p><code id="context"></code></details></footer>
 </main>
 <script>
 /*ENGINE*/
-const {frames, context, replay, targets} = /*DATA*/
+const example = /*DATA*/
+let {frames, context, replay, targets} = example
 const byId = id => document.getElementById(id)
 const el = (tag, value) => {
   const node = document.createElement(tag)
@@ -112,7 +124,10 @@ function figure(src, caption) {
   return fig
 }
 let index = frames.length - 1, target = null, pin = null, selected = null
-const images = []
+let images = []
+const sample = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
+sample.canvas.width = sample.canvas.height = 1
+
 async function start() {
   byId('context').textContent = context
   for (const frame of frames) {
@@ -124,6 +139,81 @@ async function start() {
   }
   render()
 }
+
+// Read only the files selected in this tab. Validate dimensions before decoding.
+// PNG sequences have no known DOM targets or verified Git parents.
+async function loadPngs(files) {
+  if (files.length < 2 || files.length > 32) throw new Error('Select 2–32 PNG files together.')
+  if (files.reduce((sum, f) => sum + f.size, 0) > 96 * 1024 * 1024)
+    throw new Error('Select fewer than 96 MiB of PNGs.')
+  const order = new Intl.Collator('en', { numeric:true })
+  files.sort((a,b) => order.compare(a.name,b.name))
+  if (new Set(files.map(f => f.name)).size !== files.length) throw new Error('Use unique filenames.')
+  let w, h
+  const nextImages = [], nextFrames = []
+  for (const [i,file] of files.entries()) {
+    const head = new DataView(await file.slice(0,24).arrayBuffer())
+    if (head.byteLength < 24 || head.getUint32(0) !== 0x89504e47 ||
+        head.getUint32(4) !== 0x0d0a1a0a || head.getUint32(12) !== 0x49484452)
+      throw new Error('Select PNG images only.')
+    const width = head.getUint32(16), height = head.getUint32(20)
+    w ??= width
+    h ??= height
+    if (width !== w || height !== h) throw new Error('All screenshots must have identical dimensions.')
+    if (!w || !h || w > 16384 || h > 16384 || w * h * files.length > 32000000)
+      throw new Error('Keep the sequence under 32 million pixels and each side under 16,385 pixels.')
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onerror = () => reject(new Error('Could not read this file.'))
+      reader.onload = () => resolve(reader.result.split(',')[1])
+      reader.readAsDataURL(file)
+    })
+    const img = new Image()
+    img.src = 'data:image/png;base64,' + base64
+    await img.decode()
+    if (img.naturalWidth !== w || img.naturalHeight !== h) throw new Error('Unexpected PNG dimensions.')
+    nextImages.push(img)
+    nextFrames.push({sha:file.name,parent:i ? files[i-1].name : null,label:file.name,context:'local',src:img.src,checks:{}})
+  }
+  images = nextImages
+  frames = nextFrames
+  context = 'local'
+  targets = []
+  replay = null
+  pin = target = selected = null
+  index = frames.length - 1
+  canvas.width = w
+  canvas.height = h
+  canvas.setAttribute('aria-label','Selected screenshot. Click to inspect a pixel.')
+  byId('restore').hidden = false
+  byId('source').textContent = w + ' × ' + h + ' · ' + frames.length + ' files'
+  byId('title').textContent = 'Which screenshot changed?'
+  byId('hint').textContent = 'Click a spot to compare its color across your screenshots. Files are ordered by name, with numbers sorted numerically.'
+  byId('question').textContent = 'Pixel history'
+  byId('context').textContent = 'Local files · This tab only'
+  byId('method').textContent = 'We compare the same pixel at each position in the sequence. Screenshots alone cannot identify a code change or track an element that moved.'
+  render()
+}
+byId('restore').onclick = () => location.reload()
+byId('import').onclick = () => byId('files').click()
+byId('files').onchange = async event => {
+  const files = [...event.target.files]
+  event.target.value = ''
+  if (!files.length) return
+  byId('notice').textContent = ''
+  byId('import').disabled = true
+  try { await loadPngs(files) }
+  catch (e) { byId('notice').textContent = e.message }
+  finally { byId('import').disabled = false }
+}
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault()
+    index = Math.max(0, Math.min(frames.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)))
+    render()
+  }
+})
 function pick(next) {
   target = next
   selected = null
@@ -146,15 +236,16 @@ function render() {
   const slots = frames.map((frame, i) => {
     let pixel = null
     if (pin && images[i]) {
-      ctx.drawImage(images[i],0,0)
-      const rgba = ctx.getImageData(pin.x,pin.y,1,1).data
+      sample.clearRect(0,0,1,1)
+      sample.drawImage(images[i],pin.x,pin.y,1,1,0,0,1,1)
+      const rgba = sample.getImageData(0,0,1,1).data
       pixel = new DataView(rgba.buffer).getUint32(0)
     }
     return {sha:frame.sha, parent:frame.parent, context:frame.context,
       state:frame.checks[target]?.state ?? 'unknown', pixel}
   })
   const report = analyze(slots, context)
-  const frame = frames[index]
+  const frame = frames[index], local = context === 'local'
   ctx.clearRect(0,0,canvas.width,canvas.height)
   if (images[index]) ctx.drawImage(images[index],0,0)
   else { ctx.fillStyle = '#4b5657'; ctx.font = '17px system-ui'; ctx.fillText('No capture for this revision', 25, 50) }
@@ -169,14 +260,14 @@ function render() {
     ctx.strokeStyle = '#192326'; ctx.lineWidth = 4; ctx.stroke()
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke()
   }
-  byId('revision').textContent = rev(index) + ' · ' + frame.sha.slice(0,7)
+  byId('revision').textContent = local ? 'Image ' + (index + 1) : rev(index) + ' · ' + frame.sha.slice(0,7)
   byId('message').textContent = frame.label
   byId('targets').replaceChildren(...targets.map(t => button(titles[t], () => pick(t), t === target)))
   byId('legend').textContent = target ? titles[target] + ' · ink coverage' : 'Oldest to newest'
   byId('strip').replaceChildren(...frames.map((f,i) => {
     const b = button(rev(i) + '  ', () => { index = i; render() }, index === i)
     b.title = f.label
-    b.append(el('code', f.sha.slice(0,7)), el('small', target ? names[report.states[i]] : f.src ? 'Captured' : 'Missing'))
+    b.append(el('code', local ? '' : f.sha.slice(0,7)), el('small', local ? f.label : target ? names[report.states[i]] : f.src ? 'Captured' : 'Missing'))
     b.dataset.state = target ? report.states[i] : ''
     return b
   }))
@@ -184,7 +275,27 @@ function render() {
   answer.replaceChildren()
   events.replaceChildren()
   proof.replaceChildren()
-  if (!target) answer.append(el('p', 'Select a recorded label above, or go back to a revision where you can see it and click it.'))
+  if (local) {
+    answer.append(el('p', pin ? 'Selected pixel (' + pin.x + ', ' + pin.y + ')' : 'Click a pixel to find the last recorded change.'))
+    const change = report.pixel
+    if (pin && change.kind === 'changed') {
+      const {after, through} = change.boundary
+      answer.append(el('h3','Last change between ' + rev(after) + ' and ' + rev(through)))
+      const pair = el('div')
+      pair.className = 'pair'
+      for (const i of [after,through]) {
+        const rgba = '#' + slots[i].pixel.toString(16).padStart(8,'0').toUpperCase()
+        const action = button(rev(i) + ' · ' + frames[i].label, () => { index = i; render() }, index === i)
+        const swatch = el('span')
+        swatch.className = 'swatch'
+        swatch.style.backgroundColor = rgba
+        action.prepend(swatch)
+        events.append(action)
+        pair.append(figure(frames[i].src, rev(i) + ' · ' + rgba + ' · ' + frames[i].label))
+      }
+      proof.append(el('h2','Before and after'), pair)
+    }
+  } else if (!target) answer.append(el('p', 'Select a recorded label above, or go back to a revision where you can see it and click it.'))
   else {
     const status = report.latest === 'fail' ? 'Hidden in the latest build' :
       report.latest === 'pass' ? 'Visible in the latest build' : 'Latest visibility unknown'
@@ -225,7 +336,8 @@ function render() {
   const pixel = byId('pixel')
   pixel.replaceChildren()
   const p = report.pixel
-  if (!pin) pixel.textContent = 'Click a spot to see when its color last changed.'
+  if (local && (!pin || p.kind === 'changed')) pixel.textContent = 'Use the left and right arrow keys to step through the sequence.'
+  else if (!pin) pixel.textContent = 'Click a spot to see when its color last changed.'
   else if (p.kind === 'changed') {
     const b = p.boundary
     pixel.append(el('span','Last pixel edit · ' + boundaryText(b)),el('br'))
