@@ -76,19 +76,6 @@ try {
     await page.screenshot({path:join('examples','preview.png'),fullPage:true})
     copyFileSync(join(out,'index.html'),new URL('BlameFrame.html',folder))
   }
-  if (process.env.GITHUB_ACTIONS) {
-    const dump=(label,data)=>{
-      console.log('::group::'+label)
-      for(const line of data.toString('base64').match(/.{1,4096}/g))console.log(label+' '+line)
-      console.log('::endgroup::')
-    }
-    dump('PREVIEW_PNG',await page.screenshot({type:'png',fullPage:true}))
-    await page.setViewportSize({width:390,height:844})
-    dump('MOBILE_JPG',await page.screenshot({type:'jpeg',quality:83,fullPage:true}))
-    await page.setViewportSize({width:1360,height:940})
-    const {readFileSync}=await import('node:fs')
-    dump('EXAMPLE_HTML',readFileSync(join(out,'index.html')))
-  }
   await click('#shot')
   await has('#result', /Commit 05 changed this pixel/)
   await click('#before')
@@ -143,7 +130,13 @@ try {
   await nameClick('Fare')
   await has('#result',/After r3 through r5/)
   assert.equal(await page.locator('#acts button').count(),0)
-  // BUNDLED
+  // The report linked from the README must work without a web server.
+  await page.goto(new URL('./examples/BlameFrame.html', import.meta.url).href)
+  await page.locator('#strip button').nth(5).waitFor()
+  await nameClick(/Undo 05/)
+  await has('#rightState',/Fare hidden/)
+  await nameClick(/Undo 04/)
+  await has('#rightState',/Fare visible/)
   assert.deepEqual(errors, [])
   console.log('Browser fixture, reversals, timeline, file input, mobile sizing and offline viewer passed.')
 } finally {

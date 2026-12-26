@@ -38,6 +38,9 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Exercise the public playground in Chromium
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '[check-live]')
+        run: npm run test:live
       - run: npm run demo
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
