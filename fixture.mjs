@@ -32,15 +32,15 @@ export function fixture() {
   }
   try {
     git('init', '-q')
-    commit('Add the booking summary', {
+    commit('Add checkout', {
       'ticket.html': ticket, 'layout.css': '#book { right: 0 }',
       'theme.css': '#book { background: #175748 }'
     })
-    commit('Adjust the action row', { 'layout.css': '#book { left: 0 }' })
-    commit('Align the action to the end', { 'layout.css': '#book { right: 0 }' })
-    commit('Use logical positioning', { 'layout.css': '#book { inset-inline-start: 0 }' })
-    commit('Update the primary color', { 'theme.css': '#book { background: #195be1 }' })
-    commit('Shorten the travel date', {
+    commit('Widen button', { 'layout.css': '#book { left: 0; width: 100% }' })
+    commit('Restore price', { 'layout.css': '#book { right: 0 }' })
+    commit('Change layout', { 'layout.css': '#book { inset-inline-start: 0; width: 100% }' })
+    commit('Repaint button', { 'theme.css': '#book { background: #195be1 }' })
+    commit('Shorten date', {
       'ticket.html': ticket.replace('Saturday · 12 June', 'Sat · 12 Jun')
     })
     const read = (ref, name) => ref ? git('show', ref + ':' + name) : readFileSync(join(cwd, name), 'utf8')

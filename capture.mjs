@@ -1,7 +1,7 @@
 import { PNG } from 'pngjs'
 import { measureInk } from './engine.mjs'
 
-export const viewport = { width: 560, height: 360 }
+export const viewport = { width: 768, height: 360 }
 export const targets = ['fare', 'schedule']
 export function contextKey(browser) {
   return JSON.stringify({

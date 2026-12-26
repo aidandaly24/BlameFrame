@@ -3,161 +3,480 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141517">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'">
-<title>BlameFrame · Ticket history</title>
+<title>BlameFrame · Git blame for screenshots</title>
 <style>
-*{box-sizing:border-box}
-:root{--ink:#1b2224;--slate:#596368;--line:#d7dcd9;--pass:#047653;--fail:#b73c14;--unknown:#765407}
-body{margin:0;background:#fafbf9;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-body,button{font-family:system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:0 28px 50px}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{border-bottom:1px solid var(--line);padding:18px 0;color:var(--slate)}
-header strong{font-size:21px;letter-spacing:-1px;color:var(--ink);display:flex;gap:11px;align-items:center}
-header i{display:inline-block;width:20px;height:18px;border:2px solid currentColor;box-shadow:-4px 4px 0 -1px #fafbf9,-4px 4px 0 1px #157453;transform:translateY(-2px)}
-h1,h2,h3,p,figure{margin:0}
-h1{letter-spacing:-.055em;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:27px 0 7px}
-h2{font-size:21px;letter-spacing:-.7px;line-height:1.3}
-h3{font-size:16px}
-p,small{color:var(--slate)}
-small,code,pre,figcaption{font:13px/1.5 ui-monospace,monospace}
-button{border:1px solid var(--line);background:white;padding:9px 13px;color:var(--ink);font-weight:600;cursor:pointer;border-radius:6px;text-align:left;font-size:14px}
-button:hover{border-color:#677871}
-button:focus-visible,canvas:focus-visible{outline:3px solid #236bd2;outline-offset:2px}
-button:disabled{cursor:default;color:var(--slate)}
-button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(290px,1fr);gap:28px;margin:22px 0}
-canvas,img{width:100%;display:block;border-radius:8px}
-canvas{cursor:crosshair;touch-action:manipulation}
-figure .row{margin-top:8px}
-aside{display:flex;flex-direction:column;gap:12px;padding:4px 0}
-#answer{display:grid;gap:8px}
-#targets{display:flex;gap:7px;flex-wrap:wrap}
-#events{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-#events button{display:flex;justify-content:space-between;gap:5px;align-items:center}
-#events code{font-size:12px}
-#pixel{font-size:14px;color:#424e50;padding-top:12px;border-top:1px solid var(--line)}
-#strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:12px 0 25px}
-#strip button{padding:11px 12px;background:#fff;border:1px solid var(--line);border-bottom:3px solid #abb1b0;color:var(--ink)}
-#strip [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
-#strip small{display:block;font:13px/1.4 system-ui,sans-serif;margin-top:5px;color:var(--slate)}
-#strip button[data-state=pass]{border-bottom-color:var(--pass)}
-#strip button[data-state=fail]{border-bottom-color:var(--fail)}
-#strip button[data-state=unknown]{border-bottom-color:var(--unknown)}
-#strip [data-state=pass] small{color:var(--pass)}
-#strip [data-state=fail] small{color:var(--fail)}
-#strip [data-state=unknown] small{color:var(--unknown)}
-#proof{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:13px}
-#proof:empty{display:none}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-figcaption{margin:6px 0}
-pre{margin:0;border-radius:7px;overflow:auto;padding:15px;background:#192428;color:#e7f0ed;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
-details{color:var(--slate);font-size:13px;overflow-wrap:anywhere}
-summary{cursor:pointer}
-@media(max-width:740px){main{padding:0 16px 40px}.grid,.pair{grid-template-columns:1fr;gap:12px}#strip{grid-template-columns:repeat(3,minmax(0,1fr))}header{font-size:13px}aside{gap:10px}}
-#strip small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#notice{color:var(--fail);font-weight:600}
-#notice:not(:empty){padding-top:15px}
-#message,figcaption,#events button{overflow-wrap:anywhere;max-width:100%}
-#events button{min-width:0}
-#events button .swatch{width:1rem;height:1rem;border:1px solid #8a9294;border-radius:3px;flex:none}
-.grid figure,.pair figure{min-width:0}
-@media(max-width:740px){header .row code{font-size:11px}#strip button{padding:8px}}
-#experiment{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
-#experiment button{font-size:13px;padding:8px 11px}
-#experiment:empty{display:none}
-#revision{font-weight:650}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--bg:#131416;--panel:#1b1c1f;--rule:#313338;--ink:#f6f5f2;--muted:#a3a5ab;--dim:#7e818a;--accent:#ddfa70;--danger:#ff886d;--good:#81d4b0;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{appearance:none;padding:0;border:0;background:none;line-height:1.25}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a{text-decoration:none}
+button,a,.flex,nav,header,.readout,.label,.tools,.row,#acts,#picks,.hint,.switch{display:flex;align-items:center;gap:9px}
+svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand{font-size:21px;letter-spacing:-.85px;gap:10px;font-weight:700}
+.brand svg{width:32px;height:32px}
+header{height:70px;border-bottom:1px solid var(--rule)}
+nav,main,footer{width:min(1192px,91%);margin:auto}
+nav,.row,.label,.readout{justify-content:space-between}
+nav{gap:20px}
+.tag{font-size:14px;color:var(--muted);border-left:1px solid #414348;padding-left:18px;margin-left:10px;letter-spacing:-.2px}
+.tools{gap:20px}
+.tools a,.tools button{font-size:14px;font-weight:500;justify-content:center;white-space:nowrap}
+.gh{padding:6px}.gh svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.tools #help,.tools #restore{color:#bdbfc6}
+.tools #help:hover,.tools #restore:hover,.gh:hover{color:var(--accent)}
+.btn{border:1px solid #404246;background:#232528;padding:10px 15px;border-radius:8px;justify-content:center;white-space:nowrap;font-weight:550;font-size:14px;transition:background .16s,border-color .16s,transform .12s}
+.btn:hover{background:#2f3136;border-color:#5d6067}
+.btn:active{transform:translateY(1px)}
+.btn.lime{background:var(--accent);color:#191e0c;border-color:var(--accent);font-weight:650}
+.btn.lime:hover{background:#e8ffa0}
+#play{min-width:139px;padding:13px 19px;font-size:15px;border-radius:9px}
+#play svg{width:16px;height:16px;fill:currentColor;stroke-width:1}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(30px,3.1vw,45px);line-height:1.14;letter-spacing:-.047em;font-weight:600}
+h2{font-size:18px;font-weight:600;letter-spacing:-.5px}
+.intro{margin:36px 0 27px;gap:20px}
+.intro p{margin-top:9px;color:#b4b5ba;font-size:16px;letter-spacing:-.22px}
+#notice{color:var(--danger);margin:14px 0}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{min-width:0}
+.label{margin:0 0 12px}
+.label b{font-weight:560;font-size:15px;letter-spacing:-.25px}
+code,.num,.caption,.metric,#filehint,#hashes,pre,.caps{font:13px/1.5 var(--mono)}
+.hash{color:#92959d;font:12px var(--mono)}
+.label .status{font:13px/1.4 inherit;font-size:13px;display:flex;gap:7px;align-items:center;color:var(--muted)}
+.status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.status.pass{color:var(--good)}
+.status.fail{color:var(--danger)}
+.shot{position:relative;border-radius:14px;overflow:hidden;isolation:isolate;background:#24262b;box-shadow:0 1px 1px #0006,0 6px 18px #0001}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+canvas:focus-visible{outline-offset:-3px}
+.mark{pointer-events:none;position:absolute;z-index:1;color:#fd4b23;border:2px solid currentColor;border-radius:7px;background:#ff42090a;box-shadow:0 0 0 1px #fff9}
+.mark[data-type=origin]{border-color:#ed4b21;background:#ff683112}
+.mark[data-type=covered]{border:2px dashed #fff9;background:#0f103310;box-shadow:none}
+.mark[data-type=back]{border-color:#0c8858;background:#00ac680d}
+.mark[data-type=pin]{height:20px;width:20px;margin:-10px;box-shadow:0 0 0 1.5px #121212aa,inset 0 0 0 1.5px #121212aa;border:2px solid white;border-radius:50%}
+.mark[data-type=pin]:after{content:'';position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 0 0 1px #111}
+#pointer{width:27px;height:30px;position:absolute;left:80%;top:84%;color:#161717;stroke:white;fill:currentColor;filter:drop-shadow(0 2px 2px #0005);transform:rotate(-7deg);stroke-width:1.8px;pointer-events:none;transition:top .55s,left .55s}
+.playing .mark{animation:beat 1.4s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 #fa64236b}100%{box-shadow:0 0 0 9px #fa642300}}
+.readout{border:1px solid #35373b;background:#1c1d20;border-radius:12px;padding:19px 21px;margin:21px 0 29px;min-height:95px;gap:18px}
+.readout .lead{display:flex;align-items:center;gap:17px;min-width:0}
+#symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#2f3324;color:var(--accent);flex:none}
+#symbol svg{width:22px;height:22px}
+#result{font-weight:600;font-size:18px;letter-spacing:-.48px;line-height:1.28}
+#why{font-size:14px;margin-top:4px;color:#b0b2ba;letter-spacing:-.1px;overflow-wrap:anywhere}
+#acts{justify-content:flex-end;flex-wrap:wrap;flex:none}
+#acts button{height:39px;font-size:14px}
+#acts .chosen{color:var(--accent);border-color:#818d4a;background:#303326}
+#acts .link{font-size:13px;padding:0 7px;color:#c9cbd2}
+#acts .link:hover{color:white}
+#acts .link svg{width:16px}
+#picks .pick{color:#a9acb3;font-size:13px;padding:6px 11px;border-radius:6px}
+#picks .pick:hover{color:white}
+#picks .pick[aria-pressed=true]{background:#34363b;color:#fffcf5}
+#picks{gap:2px}
+#picks:not(:empty){border-left:1px solid #3a3c41;margin-left:9px;padding-left:14px}
+.arrow{background:#222326;border:1px solid #36383c;color:#babdc4;justify-content:center;border-radius:7px;width:31px;height:31px}
+.arrow:hover{color:white;background:#2d2e33}
+#count{font:12px var(--mono);color:var(--muted);margin-right:5px}
+.history{min-width:0}
+#strip{display:flex;margin-top:16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#484a50 transparent;padding:1px 0 8px}
+#strip button{position:relative;display:block;text-align:left;flex:1 0 calc(100% / 6);min-width:0;overflow:hidden;padding:10px 12px 12px 16px;line-height:1.4;border-radius:9px;color:#b9bbc2}
+#strip button:before{content:'';position:absolute;top:27px;width:100%;left:0;height:1px;background:#484a50}
+#strip button:first-child:before{left:26px}#strip button:last-child:before{width:25px}
+#strip button:hover{background:#222327}
+#strip button[aria-pressed=true]{background:#292b2e;box-shadow:inset 0 0 0 1px #47494e;color:white}
+#strip button:focus-visible{outline-offset:-2px}
+.node{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid #54555b;color:#d7d8de;font:12px var(--mono)}
+[data-state=pass] .node{background:#1c342b;color:#91e2bc;border-color:#366353}
+[data-state=fail] .node{background:#3b2723;color:#ff9e86;border-color:#714339}
+#strip button[aria-pressed=true] .node{color:#16190b;background:var(--accent);border-color:var(--accent)}
+#strip .name{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:540;letter-spacing:-.15px;margin:9px 0 4px}
+#strip .hash{font-size:12px}
+#foot{margin:19px auto;border-top:1px solid var(--rule);padding:16px 0 23px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:#92949d;font-size:13px}
+#foot svg{width:15px;height:15px}
+#foot button:hover{color:white}
+#foot a{color:#bbbfc5}
+.tooltip{font:12px var(--mono);color:#8d9099}
+dialog{color:var(--ink);background:#1d1f23;border:1px solid #404247;max-width:min(570px,93vw);width:100%;padding:27px;border-radius:16px;box-shadow:0 25px 120px #0009}
+dialog::backdrop{background:#050607bb;backdrop-filter:blur(6px)}
+dialog h2{font-size:24px;letter-spacing:-.8px}
+dialog p{color:#bfc1c8;margin-top:13px}
+dialog b{color:#fff}
+pre{border:1px solid var(--rule);background:#121316;border-radius:8px;padding:15px;overflow-wrap:anywhere;white-space:pre-wrap;color:#dbdde2}
+.line{display:block;white-space:pre-wrap}.add{color:#9fe1b8}.del{color:#ff957f}
+#details button{font-size:14px}
+#details .jump{border-bottom:1px solid #3b3d44;width:100%;display:flex;justify-content:space-between;padding:15px 0}
+#details .jump:hover{color:var(--accent)}
+#details button code{color:#aaaeb6}
+#details small{display:block;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+#message{max-width:92%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.swatch{width:13px;height:13px;border-radius:4px;display:inline-block;border:1px solid #777;vertical-align:middle;margin:0 5px}
+[data-mode=local] .shot{border-radius:6px}
+[data-mode=local] canvas{object-fit:contain;max-height:55vh;width:auto;max-width:100%;margin:auto}
+[data-mode=local] .work{align-items:center}
+@media(min-width:1550px){.intro{margin-top:56px;margin-bottom:34px}#strip{margin-top:25px}.readout{margin-bottom:36px}}
+@media(max-width:1100px){.readout{padding:17px;gap:14px}#symbol{display:none}#acts{max-width:48%}.tools{gap:13px}#strip button{padding-left:11px}}
+@media(max-width:920px){.readout{flex-direction:column;align-items:stretch}#acts{max-width:none;justify-content:flex-start}.work{gap:16px}.tag{display:none}#strip button{flex-basis:138px}.intro p{font-size:14px}.intro{margin:25px 0}}
+@media(max-width:700px){
+header{height:59px}nav,main,footer{width:92%}.brand{font-size:18px;gap:6px}.brand svg{width:25px;height:25px}
+.tools{gap:9px}.gh,.tools #help span{display:none}.tools button{font-size:12px}
+#help{width:29px;height:32px}#help svg{width:19px;height:19px}
+#open{padding:8px 10px;font-size:12px}nav{gap:6px}
+.intro{position:relative;align-items:flex-start;margin:21px 0 17px;display:block}
+h1{font-size:clamp(23px,5.4vw,30px);max-width:calc(100% - 66px);letter-spacing:-.04em;line-height:1.15}
+#play{min-width:43px;width:43px;height:42px;padding:9px;position:absolute;right:0;top:0}
+#play span{display:none}.intro p{font-size:13px;line-height:1.45;margin-top:7px;max-width:100%}
+.work{grid-template-columns:1fr;gap:13px}.shot{border-radius:10px}
+.label{margin-bottom:6px}.label b,.label .status{font-size:12px}.label .hash{font-size:11px}
+.readout{margin:15px 0 18px;padding:13px 14px;min-height:0;gap:12px}
+#acts{gap:6px}#acts .btn,#acts .link{padding:7px 9px;font-size:12px;height:34px}
+#result{font-size:16px}#why{font-size:13px}
+.history h2{font-size:16px}#picks:not(:empty){padding-left:5px;margin:0}
+#picks .pick{font-size:12px;padding:5px 7px}#count{display:none}
+#strip{margin-top:8px}#strip button{flex-basis:111px;padding:8px 6px}
+#strip .name{font-size:12px}#strip .hash{font-size:11px}
+#strip button:before{top:23px}.node{width:30px;height:30px}
+#foot{margin-top:12px;font-size:12px;align-items:flex-start;flex-direction:column;gap:12px}
+#pointer{width:19px;height:23px}
+}
+@media(max-width:390px){.tools{gap:4px}.tools #restore{font-size:11px}#acts .btn,#acts .link{padding:6px}#picks .pick{font-size:11px}#picks:not(:empty){border:none;padding:0}#picks .pick:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header><nav>
+<div class="flex">
+<a class="brand" href="./" id="home"><svg viewBox="0 0 34 34" aria-hidden="true"><path stroke="none" fill="#ddfa70" d="M3 6.5A3.5 3.5 0 0 1 6.5 3H24v5H8v16H3Z"/><path stroke="none" fill="#ddfa70" fill-rule="evenodd" d="M11 11h20v16a4 4 0 0 1-4 4H11Zm5 5v10h10V16Z"/></svg>BlameFrame</a>
+<span class="tag">Git blame for screenshots</span>
+</div>
+<div class="tools">
+<button id="help" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 .5c0 2-3 2.3-3 4M12 17v.1"/></svg><span>How it works</span></button>
+<button id="restore" hidden>Load example</button>
+<button class="btn" id="open"><svg viewBox="0 0 24 24"><path d="M4 15v4h16v-4M12 4v11M7 9l5-5 5 5"/></svg>Open PNGs</button>
+<input type="file" accept="image/png" multiple hidden id="files">
+<a class="gh" href="https://github.com/aidandaly24/BlameFrame" aria-label="GitHub repository" rel="noopener" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58 0-.28-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.52.12-3.18 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.56 3.3-1.23 3.3-1.23.67 1.66.25 2.88.12 3.18.78.84 1.24 1.92 1.24 3.23 0 4.61-2.81 5.62-5.49 5.93.43.37.82 1.1.82 2.23v3.3c0 .32.21.7.83.58A12 12 0 0 0 12 .5"/></svg></a>
+</div>
+</nav></header>
 <main>
-<header><strong><i aria-hidden="true"></i>BlameFrame</strong><div class="row"><code id="source">Northline · /ticket</code>
-<button id="restore" hidden>Load example</button><button id="import">Open PNGs</button>
-<input type="file" accept="image/png" multiple hidden id="files"></div></header>
-<p id="notice" role="alert"></p>
-<h1 id="title">Where did the fare go?</h1>
-<p id="hint">Click the blue button to trace its last edit. Choose Fare to find the change that hid the price.</p>
-<section class="grid">
-<figure>
-<canvas width="560" height="360" id="shot" aria-label="Ticket screenshot. Click to inspect a pixel or use the target buttons."></canvas>
-<div class="row"><code id="revision"></code><small id="message"></small></div>
-<div id="experiment" aria-label="Replay a single reversal"></div>
-</figure>
-<aside>
-<h2 id="question">Inspect the latest build</h2>
-<div id="targets"></div>
-<div id="answer" aria-live="polite"></div>
-<div id="events"></div>
-<div id="pixel" aria-live="polite"></div>
-</aside>
+<p id="notice" role="alert" hidden></p>
+<div class="row intro">
+<div><h1 id="title">Which commit hid the €68 fare?</h1><p id="hint">Click the price in the earlier screenshot to trace what happened.</p></div>
+<button id="play" class="btn lime" aria-label="Play demo"></button>
+</div>
+<section class="work" aria-label="Screenshot comparison">
+<figure><div class="label"><div class="flex"><b id="leftTitle">Last working</b><span class="hash" id="leftHash"></span></div><span id="leftState" class="status"></span></div>
+<div class="shot"><canvas id="before" width="768" height="360" aria-label="Earlier screenshot"></canvas><div class="mark" id="leftMark" hidden></div><svg id="pointer" viewBox="0 0 28 32" hidden><path d="M2 2l22 14-10 2 5 10-5 2-5-10-7 7Z"/></svg></div></figure>
+<figure><div class="label"><div class="flex"><b id="rightTitle">Latest</b><span class="hash" id="rightHash"></span></div><span id="rightState" class="status"></span></div>
+<div class="shot"><canvas id="shot" width="768" height="360" aria-label="Selected screenshot"></canvas><div class="mark" id="rightMark" hidden></div></div></figure>
 </section>
-<div class="row"><h3>Revision history</h3><small id="legend"></small></div>
-<nav id="strip" aria-label="Inspect revision"></nav>
-<section id="proof"></section>
-<footer><details><summary>How this check works</summary>
-<p id="method">We remove the text ink and compare the changed pixels with an unobstructed reference in the same revision. Partial changes stay unknown. This tests coverage on a static fixture. Human readability and contrast are outside the check.</p>
-<p>Blood · WebAssembly · All comparisons run locally.</p><code id="context"></code></details></footer>
+<div class="readout">
+<div class="lead"><span id="symbol"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5M9 9l9 4-4 1-1 4z"/></svg></span>
+<div aria-live="polite"><div id="result"></div><p id="why"></p></div></div>
+<div id="acts"></div></div>
+<section class="history">
+<div class="row"><div class="flex"><h2 id="timeline">Commit history</h2><div id="picks"></div></div>
+<div class="flex"><span id="count"></span>
+<button class="arrow" id="prev" aria-label="Previous revision"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+<button class="arrow" id="next" aria-label="Next revision"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+</div></div>
+<div id="strip" aria-label="Revisions"></div>
+</section>
 </main>
+<footer id="foot"><span class="flex"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM9 21h6M12 17v4"/></svg><span id="source">Example project · Nordline checkout</span></span>
+<button id="detailsBtn">View evidence <svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h9"/></svg></button></footer>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button class="arrow" id="close" aria-label="Close"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5"/></svg></button></div><div id="details"></div></dialog>
 <script>
 /*ENGINE*/
 const example = /*DATA*/
-let {frames, context, replay, targets} = example
-const byId = id => document.getElementById(id)
-const el = (tag, value) => {
-  const node = document.createElement(tag)
-  if (value != null) node.textContent = value
-  return node
-}
-function button(label, fn, active) {
-  const node = el('button', label)
-  node.onclick = fn
-  if (active !== undefined) node.setAttribute('aria-pressed', String(active))
-  return node
-}
-const canvas = byId('shot'), ctx = canvas.getContext('2d')
-const rev = i => 'r' + (i + 1)
-const titles = {fare: 'Fare', schedule: 'Travel date'}
-const names = {pass: 'Visible', fail: 'Hidden', unknown: 'Unknown'}
-const boundaryText = b => b.exact ? rev(b.through) + ' · ' + frames[b.through].sha.slice(0,7)
-  : b.after === null ? 'By ' + rev(b.through) : 'After ' + rev(b.after) + ' through ' + rev(b.through)
-function figure(src, caption) {
-  const fig = el('figure'), img = el('img')
-  img.src = src
-  img.alt = caption
-  fig.append(img, el('figcaption', caption))
-  return fig
-}
-let index = frames.length - 1, target = null, pin = null, selected = null, preview = null
-const alternatives = [example.control, example.replay].filter(Boolean)
-function visit(i) {
-  preview = null
-  index = i
-  render()
-}
-let images = []
-const sample = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
+const $ = id => document.getElementById(id)
+const text = (id, content) => { $(id).textContent = content }
+const node = (tag, value) => { const el = document.createElement(tag); el.textContent = value; return el }
+const num = i => String(i+1).padStart(2,'0')
+const rev = i => 'r' + (i+1)
+const label = {pass:'Visible',fail:'Hidden',unknown:'Unknown'}
+const title = {fare:'Fare',schedule:'Travel date'}
+let {frames,targets,context} = example
+let images = [], local = false, target = 'fare', pin = null, preview = null
+let index = frames.length-1, mode = 'start', status, origin = 0, timer = null
+const sample = document.createElement('canvas').getContext('2d',{willReadFrequently:true})
 sample.canvas.width = sample.canvas.height = 1
-
-async function start() {
-  byId('context').textContent = context
-  for (const item of alternatives) {
-    item.image = new Image()
-    item.image.src = item.src
-    await item.image.decode()
-  }
-  for (const frame of frames) {
-    if (!frame.src) { images.push(null); continue }
-    const img = new Image()
-    img.src = frame.src
-    await img.decode()
-    images.push(img)
-  }
+function action(name, run, cls='btn', active) {
+  const b=node('button',name)
+  b.className=cls
+  b.onclick=()=>{ stop();run() }
+  if (active!==undefined) b.setAttribute('aria-pressed',String(active))
+  return b
+}
+function message(main, sub) { text('result',main);text('why',sub) }
+function change(b) {
+  if (!b) return 'Unknown'
+  if (b.exact) return 'Commit ' + num(b.through)
+  return b.after===null ? 'By ' + rev(b.through) : 'After ' + rev(b.after) + ' through ' + rev(b.through)
+}
+async function decode(item) {
+  if (!item?.src) return null
+  const img=new Image()
+  img.src=item.src
+  await img.decode()
+  return img
+}
+function report() {
+  return analyze(frames.map((f,i)=>{
+    let pixel = null
+    if(pin && images[i]){
+      sample.clearRect(0,0,1,1)
+      sample.drawImage(images[i],pin.x,pin.y,1,1,0,0,1,1)
+      pixel = new DataView(sample.getImageData(0,0,1,1).data.buffer).getUint32(0)
+    }
+    return {sha:f.sha,parent:f.parent,context:f.context,state:f.checks[target]?.state??'unknown',pixel}
+  }),context)
+}
+function trace(key='fare') {
+  index=frames.length-1
+  pin=preview=null
+  target=key
+  mode='trace'
   render()
 }
-
-// Read only the files selected in this tab. Validate dimensions before decoding.
-// PNG sequences have no known DOM targets or verified Git parents.
+function visit(i) {
+  if (i<0||i>=frames.length) return
+  preview=null
+  index=i
+  mode='step'
+  render()
+}
+function undo(item) {
+  target='fare'
+  preview=item
+  index=frames.length-1
+  pin=null
+  mode='undo'
+  render()
+}
+function select(canvas,i,e) {
+  stop()
+  if (preview && canvas.id==='shot') {trace();return}
+  const rect=canvas.getBoundingClientRect()
+  const x=Math.floor((e.clientX-rect.left)*canvas.width/rect.width)
+  const y=Math.floor((e.clientY-rect.top)*canvas.height/rect.height)
+  const matched=targets.find(k=>{
+    const c=frames[i].checks[k], b=c?.box
+    return c?.state==='pass'&&b&&x>=b.x&&x<b.x+b.width&&y>=b.y&&y<b.y+b.height
+  })
+  if(matched){trace(matched);return}
+  pin={x,y}
+  target=preview=null
+  mode='pixel'
+  status=report()
+  if (local && status.pixel.kind==='changed') index=status.pixel.boundary.through
+  else if(!local) index=frames.length-1
+  render()
+}
+function frame(side,i) {
+  const left=side==='left', item=left?null:preview
+  const canvas=$(left?'before':'shot'), img=item?.image??images[i]
+  const ctx=canvas.getContext('2d')
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  if (img) ctx.drawImage(img,0,0)
+  else {ctx.fillStyle='#fff';ctx.font='22px Arial';ctx.fillText('Missing capture',35,60)}
+  canvas.onclick=e=>select(canvas,i,e)
+  const f=frames[i], check=(item??f).checks[target], state=check?.state
+  const last=index===frames.length-1
+  let name = left ? 'Before' : (last?'Latest':'Selected')
+  if (left && target && status.current?.after===i) name='Last working'
+  if (item) name='Latest without '+num(frames.findIndex(f=>f.sha===item.sha))
+  if(local) name=left?'Before':'After'
+  text(side+'Title',name)
+  text(side+'Hash',local?'#'+num(i):item?'Replay':num(i)+' / '+f.sha.slice(0,7))
+  const pill=$(side+'State')
+  pill.className='status '+(state??'')
+  pill.hidden=false
+  if (target) pill.textContent=title[target]+' '+label[state??'unknown'].toLowerCase()
+  else if(pin && img) {
+    sample.clearRect(0,0,1,1)
+    sample.drawImage(img,pin.x,pin.y,1,1,0,0,1,1)
+    const hex='#'+Array.from(sample.getImageData(0,0,1,1).data).map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase()
+    pill.textContent=hex
+    const swatch=node('span','')
+    swatch.className='swatch';swatch.style.backgroundColor=hex;pill.prepend(swatch)
+  } else pill.hidden=true
+  const mark=$(side+'Mark')
+  mark.hidden=true
+  if(img && (pin || check?.box)) {
+    const b=pin??check.box
+    const pad=pin?0:5
+    mark.hidden=false
+    mark.dataset.type=pin?'pin':left?'origin':state==='fail'?'covered':'back'
+    mark.style.cssText='left:'+(b.x-pad)/canvas.width*100+'%;top:'+(b.y-pad)/canvas.height*100+'%;'
+    if(!pin){
+      mark.style.width=(b.width+pad*2)/canvas.width*100+'%'
+      mark.style.height=(b.height+pad*2)/canvas.height*100+'%'
+    }
+  }
+  if(left){
+    $('pointer').hidden=!(target==='fare'&&check?.box&&mode==='start')
+    if(!$('pointer').hidden){
+      $('pointer').style.left=(check.box.x+check.box.width*.8)/canvas.width*100+'%'
+      $('pointer').style.top=(check.box.y+check.box.height*.78)/canvas.height*100+'%'
+    }
+  }
+}
+function replayButtons(acts){
+  const {control,replay}=example
+  if (!replay) return
+  if (preview) acts.append(action('Latest build',()=>trace(),'link'))
+  for (const item of [control,replay]) if(item){
+    const i=frames.findIndex(f=>f.sha===item.sha)
+    const name='Undo '+num(i)+(item===control?' · Color':' · Layout')
+    acts.append(action(name,()=>undo(item),'btn'+(item===preview?' chosen':''),item===preview))
+  }
+}
+function explain(){
+  const acts=$('acts')
+  acts.replaceChildren()
+  const p=status.pixel,b=status.current
+  if(mode==='pixel'){
+    if (p.kind==='changed') {
+      const c=p.boundary
+      if(local) message('Last change between '+rev(c.after)+' and '+rev(c.through),frames[c.after].label+'  /  '+frames[c.through].label)
+      else message(change(c)+' changed this pixel',c.exact?frames[c.through].label+' · The last color change may be unrelated to the missing price.':'A missing screenshot leaves multiple possible edits.')
+    } else message(p.kind==='unchanged'?'This pixel stayed the same':'This pixel’s history is incomplete','Choose another point in either screenshot.')
+    if(!local) acts.append(action('Trace the fare',()=>trace()))
+    else acts.append(action('Clear point',()=>{pin=null;visit(frames.length-1)}))
+  } else if(local){
+    message('Select a pixel to compare',frames[origin].label+'  /  '+frames[index].label)
+    acts.append(action('Open PNGs',()=>$('files').click()))
+  } else if(preview){
+    const back=preview.checks.fare.state==='pass'
+    message(back?'The €68 fare is back.':'The fare is still hidden.',back?'Reversing the layout change restores the price and keeps the blue button.':'Reversing the repaint only changes the button’s color.')
+    replayButtons(acts)
+  } else if (mode==='step') {
+    const check=frames[index].checks[target]
+    message(num(index)+' · '+frames[index].label,check?title[target]+' '+label[check.state].toLowerCase()+' in this screenshot.':'This screenshot is missing.')
+    if (index && frames[index].diff) acts.append(action('View patch',()=>showDiff(index),'link'))
+    acts.append(action('Back to latest',()=>trace(target??'fare')))
+  } else if (target==='schedule') {
+    message('The date stays visible','The date gets shorter, but the text stays on screen across all recorded changes.')
+    acts.append(action('Trace the fare',()=>trace()))
+  } else if (!b?.exact) {
+    message(b?change(b):'No confirmed current failure',b?'A missing capture prevents an exact answer.':'The latest capture is visible or unavailable.')
+  } else if(mode==='start'){
+    message('One of these changes hid the price.','Try undoing each edit on the latest checkout. Only the preview changes.')
+    replayButtons(acts)
+  } else {
+    message(change(b)+' hid the fare','The booking button expanded over the price. Undo the change to check.')
+    acts.append(action('View patch',()=>showDiff(b.through),'link'))
+    replayButtons(acts)
+  }
+}
+function render(){
+  status=report()
+  const b=status.current
+  origin=local?Math.max(0,index-1):b?.after??(status.pixel.kind==='changed'?status.pixel.boundary.after:Math.max(0,index-1))
+  if(mode==='step')origin=Math.max(0,index-1)
+  frame('left',origin);frame('right',index)
+  explain()
+  $('prev').disabled=index===0
+  $('next').disabled=index===frames.length-1
+  text('count',num(index)+' / '+String(frames.length).padStart(2,'0'))
+  $('picks').replaceChildren(...targets.map(t=>action(title[t],()=>trace(t),'pick',target===t)))
+  const strip=$('strip')
+  const buttons=frames.map((f,i)=>{
+    const btn=action('',()=>visit(i),'',i===index)
+    btn.title=f.label
+    btn.dataset.state=local?'':status.states[i]
+    const dot=node('span',num(i));dot.className='node'
+    const name=node('span',f.label);name.className='name'
+    const tail=node('span',local?'PNG':f.sha.slice(0,7));tail.className='hash'
+    btn.append(dot,name,tail)
+    return btn
+  })
+  const focused=strip.contains(document.activeElement)
+  strip.replaceChildren(...buttons)
+  if(focused)buttons[index].focus({preventScroll:true})
+  const ar=buttons[index].getBoundingClientRect(), sr=strip.getBoundingClientRect()
+  if(ar.left<sr.left || ar.right>sr.right) strip.scrollLeft+=ar.left-sr.left-(sr.width-ar.width)/2
+}
+function openDialog(heading){
+  stop();text('dialogTitle',heading)
+  $('details').replaceChildren()
+  if(!$('dialog').open)$('dialog').showModal()
+  return $('details')
+}
+function help(){
+  const d=openDialog('How BlameFrame works')
+  for(const [question,answer] of [
+    ['What am I looking at?','Two screenshots of a sample train checkout. A price disappeared. Click €68 on the earlier screenshot or press Play demo to investigate.'],
+    ['Where does the answer come from?','We rendered six Git commits in Chromium and checked the text with and without the button covering it. The Blood engine finds when the fare disappeared, returned and disappeared again. Each Undo shows a separate render of the latest checkout with one Git patch reversed.'],
+    ['Can I use my own site?','Choose Open PNGs to compare 2–32 equally sized screenshots. Number them in order. They stay in this tab. You can trace the last color change at a point. Finding the responsible commit also requires a matched Git history and recorded checks.']
+  ]){const p=node('p','');p.append(node('b',question));d.append(p,node('p',answer))}
+}
+function showDiff(i){
+  const d=openDialog('Commit '+num(i)+' · '+frames[i].label)
+  d.append(node('small',frames[i].sha))
+  const pre=node('pre','')
+  for (const l of frames[i].diff.split('\n')){const s=node('span',l);s.className='line '+(l.startsWith('+')?'add':l.startsWith('-')?'del':'');pre.append(s)}
+  d.append(pre,action('Back to history',evidence,'btn'))
+}
+function evidence(){
+  const d=openDialog(local?'Screenshot sequence':'Evidence')
+  if(local){d.append(node('p','Files are ordered by name. Color values include alpha. No Git history is attached.'))
+    frames.forEach((f,i)=>d.append(action(num(i)+' · '+f.label,()=>{$('dialog').close();visit(i)},'jump')))
+    return
+  }
+  const key=target??'fare'
+  const info=analyze(frames.map(f=>({...f,state:f.checks[key]?.state??'unknown'})),context)
+  const jump=(name,b)=>{if(!b)return;const btn=action(name,()=>{$('dialog').close();target=key;pin=null;visit(b.through)},'jump')
+    btn.append(node('code',change(b)));d.append(btn)}
+  d.append(node('p',title[key]+' visibility across all six commits'))
+  jump('First failure',info.first)
+  for(const e of info.events)if(e.state==='pass')jump('Visible again',e)
+  jump('Current failure',info.current)
+  if(info.current?.exact)d.append(action('View patch',()=>showDiff(info.current.through),'jump'))
+  const c=frames[index].checks[key]
+  if(c?.expected)d.append(node('p','Commit '+num(index)+' · '+c.visible+' of '+c.expected+' expected text pixels visible.'))
+  d.append(node('small','A partially obscured label or an incompatible capture is treated as unknown. The check measures coverage, not human readability.'))
+  const env=JSON.parse(context)
+  d.append(node('small',env.browser+' · '+env.viewport.width+' × '+env.viewport.height+' · Blood / WebAssembly'))
+}
+$('close').onclick=()=>$('dialog').close()
+$('dialog').onclick=e=>{if(e.target===$('dialog')&&e.target===e.currentTarget){const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()}}
+$('help').onclick=help
+$('detailsBtn').onclick=evidence
+$('prev').onclick=()=>{stop();visit(index-1)}
+$('next').onclick=()=>{stop();visit(index+1)}
+$('home').onclick=e=>{e.preventDefault();location.reload()}
+function player(active){
+  const button=$('play')
+  const name=active?'Stop demo':'Play demo'
+  button.setAttribute('aria-label',name)
+  button.innerHTML='<svg viewBox="0 0 20 20"><path d="'+(active?'M4 4h12v12H4z':'M5 3l12 7-12 7z')+'"/></svg><span>'+name+'</span>'
+  document.body.classList.toggle('playing',active)
+}
+function stop(){clearTimeout(timer);timer=null;player(false)}
+$('play').onclick=()=>{
+  if(timer){stop();return}
+  const steps=[
+    [()=>{trace();mode='start';render();message('The €68 price disappeared.','Was it the new button color, or a change to the layout?')},2600],
+    [()=>{undo(example.control);message('Undo the color change','The button turns green. The price is still hidden.')},3000],
+    [()=>{trace();message('The price vanished one commit earlier.','BlameFrame tracked the fare through all six commits. Now reverse the layout edit.')},3000],
+    [()=>{undo(example.replay)},3200]
+  ]
+  player(true)
+  function run(){if(!steps.length){stop();return}const [fn,ms]=steps.shift();fn();timer=setTimeout(run,ms)}
+  run()
+}
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||$('dialog').open)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();visit(index+(e.key==='ArrowRight'?1:-1))}
+})
 async function loadPngs(files) {
   if (files.length < 2 || files.length > 32) throw new Error('Select 2–32 PNG files together.')
   if (files.reduce((sum, f) => sum + f.size, 0) > 96 * 1024 * 1024)
@@ -195,195 +514,43 @@ async function loadPngs(files) {
   frames = nextFrames
   context = 'local'
   targets = []
-  replay = null
-  pin = target = selected = preview = null
+  pin = target = preview = null
   index = frames.length - 1
-  canvas.width = w
-  canvas.height = h
-  canvas.setAttribute('aria-label','Selected screenshot. Click to inspect a pixel.')
-  byId('restore').hidden = false
-  byId('source').textContent = w + ' × ' + h + ' · ' + frames.length + ' files'
-  byId('title').textContent = 'Which screenshot changed?'
-  byId('hint').textContent = 'Click a spot to compare its color across your screenshots. Files are ordered by name, with numbers sorted numerically.'
-  byId('question').textContent = 'Pixel history'
-  byId('context').textContent = 'Local files · This tab only'
-  byId('method').textContent = 'We compare the same pixel at each position in the sequence. Screenshots alone cannot identify a code change or track an element that moved.'
+  for(const id of ['before','shot']){const canvas=$(id);canvas.width=w;canvas.height=h}
+  local=true;mode='step';document.body.dataset.mode='local'
+  $('restore').hidden=false
+  $('play').hidden=true
+  text('title','Which screenshot changed?')
+  text('hint','Click anywhere to find the last change at that pixel. Files are ordered by name.')
+  text('timeline','Screenshots')
+  text('source',w+' × '+h+' · Local files, visible only in this tab')
+  text('detailsBtn','View files')
   render()
 }
-byId('restore').onclick = () => location.reload()
-byId('import').onclick = () => byId('files').click()
-byId('files').onchange = async event => {
-  const files = [...event.target.files]
-  event.target.value = ''
-  if (!files.length) return
-  byId('notice').textContent = ''
-  byId('import').disabled = true
-  try { await loadPngs(files) }
-  catch (e) { byId('notice').textContent = e.message }
-  finally { byId('import').disabled = false }
+$('restore').onclick=()=>location.reload()
+$('open').onclick=()=>{stop();$('files').click()}
+$('files').onchange=async e=>{
+  const files=[...e.target.files]
+  e.target.value=''
+  if(!files.length)return
+  $('notice').hidden=true
+  $('open').disabled=true
+  try{await loadPngs(files)}catch(err){text('notice',err.message);$('notice').hidden=false}
+  finally{$('open').disabled=false}
 }
-document.addEventListener('keydown', event => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault()
-    visit(Math.max(0, Math.min(frames.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1))))
-  }
-})
-function pick(next) {
-  preview = null
-  target = next
-  selected = null
+async function init(){
+  $('open').disabled=$('play').disabled=true
+  images=await Promise.all(frames.map(decode))
+  for(const x of [example.control,example.replay])if(x)x.image=await decode(x)
+  const size=JSON.parse(context).viewport
+  for(const id of ['before','shot']){const c=$(id);c.width=size.width;c.height=size.height}
+  player(false)
   render()
+  $('play').disabled=false
+  $('play').hidden=!(example.control&&example.replay)
+  $('open').disabled=false
 }
-function inspect(x,y) {
-  if (preview) { visit(frames.length - 1); return }
-  pin = {x,y}
-  const boxKey = targets.find(key => {
-    const check = frames[index].checks[key], b = check?.box
-    return check?.state === 'pass' && b && x >= b.x && x < b.x + b.width && y >= b.y && y < b.y + b.height
-  })
-  pick(boxKey ?? null)
-}
-canvas.onclick = e => {
-  const rect = canvas.getBoundingClientRect()
-  inspect(Math.floor((e.clientX - rect.left) * canvas.width / rect.width),
-    Math.floor((e.clientY - rect.top) * canvas.height / rect.height))
-}
-function render() {
-  const slots = frames.map((frame, i) => {
-    let pixel = null
-    if (pin && images[i]) {
-      sample.clearRect(0,0,1,1)
-      sample.drawImage(images[i],pin.x,pin.y,1,1,0,0,1,1)
-      const rgba = sample.getImageData(0,0,1,1).data
-      pixel = new DataView(rgba.buffer).getUint32(0)
-    }
-    return {sha:frame.sha, parent:frame.parent, context:frame.context,
-      state:frame.checks[target]?.state ?? 'unknown', pixel}
-  })
-  const report = analyze(slots, context)
-  const frame = frames[index], local = context === 'local'
-  ctx.clearRect(0,0,canvas.width,canvas.height)
-  if (preview) ctx.drawImage(preview.image,0,0)
-  else if (images[index]) ctx.drawImage(images[index],0,0)
-  else { ctx.fillStyle = '#4b5657'; ctx.font = '17px system-ui'; ctx.fillText('No capture for this revision', 25, 50) }
-  const box = (preview ?? frame).checks[target]?.box
-  if (box) {
-    ctx.lineWidth = 2
-    ctx.strokeStyle = '#ff6934'
-    ctx.strokeRect(box.x-3, box.y-2, box.width+6, box.height+4)
-  } else if (pin && images[index]) {
-    ctx.beginPath()
-    ctx.arc(pin.x,pin.y,8,0,2*Math.PI)
-    ctx.strokeStyle = '#192326'; ctx.lineWidth = 4; ctx.stroke()
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke()
-  }
-  byId('revision').textContent = local ? 'Image ' + (index + 1) : rev(index) + ' · ' + frame.sha.slice(0,7)
-  byId('message').textContent = frame.label
-  const experiment = byId('experiment')
-  experiment.replaceChildren()
-  if (target === 'fare' && report.current?.exact && replay && !local) {
-    const option = (label, item) => button(label, () => {
-      index = frames.length - 1
-      preview = item
-      selected = null
-      render()
-    }, preview === item && index === frames.length - 1)
-    experiment.append(option('Latest build', null))
-    for (const item of alternatives) {
-      const i = frames.findIndex(f => f.sha === item.sha)
-      const title = 'Undo ' + rev(i) + (item === replay ? ' · layout' : ' · color')
-      experiment.append(option(title, item))
-      if (item === preview) {
-        byId('revision').textContent = 'Latest with ' + rev(i) + ' reversed'
-        byId('message').textContent = 'Fare · ' + names[item.checks.fare.state]
-      }
-    }
-  }
-  byId('question').textContent = local ? 'Pixel history' : preview ? 'Replay on the latest build' : 'Inspect the latest build'
-  byId('targets').replaceChildren(...targets.map(t => button(titles[t], () => pick(t), t === target)))
-  byId('legend').textContent = target ? titles[target] + ' · ink coverage' : 'Oldest to newest'
-  byId('strip').replaceChildren(...frames.map((f,i) => {
-    const b = button(rev(i) + '  ', () => { visit(i) }, index === i)
-    b.title = f.label
-    b.append(el('code', local ? '' : f.sha.slice(0,7)), el('small', local ? f.label : target ? names[report.states[i]] : f.src ? 'Captured' : 'Missing'))
-    b.dataset.state = target ? report.states[i] : ''
-    return b
-  }))
-  const answer = byId('answer'), events = byId('events'), proof = byId('proof')
-  answer.replaceChildren()
-  events.replaceChildren()
-  proof.replaceChildren()
-  if (local) {
-    answer.append(el('p', pin ? 'Selected pixel (' + pin.x + ', ' + pin.y + ')' : 'Click a pixel to find the last recorded change.'))
-    const change = report.pixel
-    if (pin && change.kind === 'changed') {
-      const {after, through} = change.boundary
-      answer.append(el('h3','Last change between ' + rev(after) + ' and ' + rev(through)))
-      const pair = el('div')
-      pair.className = 'pair'
-      for (const i of [after,through]) {
-        const rgba = '#' + slots[i].pixel.toString(16).padStart(8,'0').toUpperCase()
-        const action = button(rev(i) + ' · ' + frames[i].label, () => { visit(i) }, index === i)
-        const swatch = el('span')
-        swatch.className = 'swatch'
-        swatch.style.backgroundColor = rgba
-        action.prepend(swatch)
-        events.append(action)
-        pair.append(figure(frames[i].src, rev(i) + ' · ' + rgba + ' · ' + frames[i].label))
-      }
-      proof.append(el('h2','Before and after'), pair)
-    }
-  } else if (!target) answer.append(el('p', 'Select a recorded label above, or go back to a revision where you can see it and click it.'))
-  else {
-    const status = preview ? names[preview.checks.fare.state] + ' after reversal' : report.latest === 'fail' ? 'Hidden in the latest build' :
-      report.latest === 'pass' ? 'Visible in the latest build' : 'Latest visibility unknown'
-    answer.append(el('h3', titles[target] + ' · ' + status))
-    const focus = selected ?? report.current
-    function event(title, b) {
-      const jump = button(title, () => { selected = b; visit(b.through) })
-      jump.append(el('code', boundaryText(b)))
-      events.append(jump)
-    }
-    if (report.current) event('Current failure', report.current)
-    if (report.first) event('First failure', report.first)
-    for (const e of report.events) if (e.state === 'pass') event('Visible again', e)
-    if (!report.first) answer.append(el('p', 'No confirmed disappearance in these captures.'))
-    if (report.states.includes('unknown')) answer.append(el('p', 'Unknown observations can hide additional changes.'))
-    if (focus) {
-      proof.append(el('h2', 'Evidence · ' + boundaryText(focus)))
-      const pair = el('div')
-      pair.className = 'pair'
-      for (const i of [focus.after, focus.through]) if (i !== null && frames[i].src) {
-        const check = frames[i].checks[target]
-        pair.append(figure(frames[i].src, rev(i) + ' · ' + names[check.state] + ' · ' + check.visible + '/' + check.expected + ' ink pixels'))
-      }
-      proof.append(pair)
-      const end = frames[focus.through]
-      if (focus.exact) proof.append(el('code', end.sha), el('pre', end.diff))
-      else proof.append(el('p', 'The available history cannot isolate one commit.'))
-      if (focus.exact && target === 'fare' && replay?.sha === end.sha) {
-        const result = replay.checks.fare.state
-        proof.append(el('h3', 'Reverse only ' + rev(focus.through) + ' on the latest build'))
-        const compare = el('div')
-        compare.className = 'pair'
-        compare.append(figure(frames.at(-1).src, 'Latest build'), figure(replay.src, 'Replay · ' + names[result]))
-        proof.append(compare)
-      }
-    }
-  }
-  const pixel = byId('pixel')
-  pixel.replaceChildren()
-  const p = report.pixel
-  if (local && (!pin || p.kind === 'changed')) pixel.textContent = 'Use the left and right arrow keys to step through the sequence.'
-  else if (!pin) pixel.textContent = 'Click a spot to see when its color last changed.'
-  else if (p.kind === 'changed') {
-    const b = p.boundary
-    pixel.append(el('span','Last pixel edit · ' + boundaryText(b)),el('br'))
-    if (b.exact) pixel.append(button(frames[b.through].label, () => { visit(b.through) }))
-  } else pixel.textContent = p.kind === 'unknown' ? 'Last pixel edit unknown.' : 'No pixel change observed.'
-}
-start().catch(error => { byId('answer').textContent = 'Could not open captures. ' + error.message })
+init().catch(err=>{text('notice',err.message);$('notice').hidden=false})
 </script>
 </body>
 </html>
