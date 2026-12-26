@@ -1,62 +1,112 @@
-# BlameFrame
+# Rebreak
 
-**Branch experiment** · [Find unreadable amounts with Playwright](numbers/) · [See the blind comparison](numbers/RESULTS.md) · [One-pixel replay](numbers/evidence/captures/one-pixel.gif)
+**Turn a Playwright session into a regression test. Prove it catches the bug.**
 
-[![Test Blood and Chromium](https://github.com/aidandaly24/BlameFrame/actions/workflows/test.yml/badge.svg)](https://github.com/aidandaly24/BlameFrame/actions/workflows/test.yml)
+Would your agent’s test still pass if you reverted its fix? In this checkout, Undo brings back a $48 lamp, the total reads **$0.00**, and the visibility check passes.
 
-**Git blame for screenshots.** Click something that used to be visible, find out when it disappeared, then check which change brings it back.
+Rebreak replays the session against both builds, removes unnecessary steps, and writes a regular Playwright test. You can keep the test even if you remove Rebreak.
 
-[Open the interactive demo](https://blameframe.aidan-daly.com/) · [Blood engine](engine/src) · [Reproduce the demo](#build-from-source)
+[![Checkout demo. Undo brings back the lamp at the wrong price. Rebreak cuts ten actions down to three and checks the total.](rebreak/showcase/rebreak.gif)](rebreak/showcase/rebreak.mp4)
 
-[![A working train checkout beside a broken one. A blue button covers the €68 fare.](examples/preview.png)](https://blameframe.aidan-daly.com/)
+[Generated test](rebreak/showcase/regression.spec.ts) · [Recording](rebreak/showcase/session.ts) · [Run evidence](rebreak/showcase/evidence.json) · [Desktop](rebreak/showcase/preview.png) · [Mobile](rebreak/showcase/mobile.png) · [Offline report](rebreak/showcase/report.html)
 
-## Find the missing €68
+## Does the test catch the bug?
 
-The two train tickets are screenshots from a sample checkout. BlameFrame is the inspector around them. Press **Play demo** for a 12-second walkthrough or try the investigation yourself.
+| Test | [Broken checkout](https://github.com/aidandaly24/Rebreak/commit/30f5cece53ad48a29c642e7fbe6264a12e8f59c5) | [Fixed checkout](https://github.com/aidandaly24/Rebreak/commit/d2e30f6ab7c1a929cda7160d76c3c5eb8e3225fa) |
+| --- | --- | --- |
+| [Original](rebreak/example/visibility.spec.ts) checks visibility | Passed twice | Passed twice |
+| [Generated](rebreak/showcase/regression.spec.ts) checks for $48.00 | Failed twice, received $0.00 | Passed twice |
 
-1. Click inside the dashed square on the blue button. The pixel last changed in **commit 05**.
-2. Click **€68** in the working screenshot. The fare disappeared in **04**. **View patch** shows why the button grew across it.
-3. Choose **Undo 05 · Color**. The button turns green. The price is still missing.
-4. Choose **Undo 04 · Layout**. The price returns and the button stays blue.
+The checkout is a synthetic fixture. A [scripted driver](rebreak/example/record-checkout.mjs) uses Playwright CLI snapshots to click and fill controls. The recording has ten actions. Only opening the bag, removing the lamp and clicking Undo survived reduction. We supplied the expected price. Rebreak selected the single changed text field. This demonstrates the workflow on a controlled example. It doesn't measure how often an agent writes a weak test.
 
-**View evidence** also shows an earlier break in 02 that was fixed in 03. A first failure and the cause of today's missing price can be different commits.
+## Try the demo
 
-The example uses a temporary Git repository with six commits. Playwright captures the checkout at each revision, then captures the latest revision twice more, reversing one patch at a time. The buttons display those precomputed renders. The browser runs the Blood comparison engine locally and never changes your repository.
-
-For offline use, download [BlameFrame.html](examples/BlameFrame.html) with GitHub's download button and open the saved file in your browser. The screenshots, patches, replay captures and compiled engine are embedded.
-
-## Bring your own screenshots
-
-Choose **Open PNGs** and select 2–32 images with the same dimensions. Name them in chronological order, for example `1.png`, `2.png`, `10.png`. Click a point to see the latest recorded color change and its neighboring images. Use the left and right arrow keys to move through the sequence. Files stay in the current browser tab.
-
-A PNG sequence can show a pixel change. Identifying a missing element requires more evidence. The included checkout records stable target IDs, their bounds, an unobstructed reference and revision ancestry. Arbitrary repositories and user-supplied screenshots do not get automatic cause detection.
-
-## Build from source
-
-Use Git, Node 24.12+, [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang and the WebAssembly linker. On Ubuntu 24.04 the [CI workflow](.github/workflows/test.yml) uses Clang 19 and LLD 19.
+Use Node 24.12+, Git and Chromium on Linux. Clone with history so the two example commits are available.
 
 ```sh
-npm install
-npx playwright install chromium
-npm run build
-npm test
-npm run test:browser
+git clone --branch build/rebreak https://github.com/aidandaly24/Rebreak.git
+cd Rebreak
+npm ci
+npx playwright install --with-deps chromium
 npm run demo
 ```
 
-With versioned Linux binaries, set `BLOOD_CC=clang-19` and `BLOOD_WASM_LD=wasm-ld-19` in your environment. If Chromium lacks shared libraries, use `npx playwright install --with-deps chromium`. Open `out/index.html`. To refresh the checked-in example and README image, run `npm run snapshot`. The generated fixture lives in a temporary Git repository and is removed after capture.
+Open the printed `report.html` to replay the reduction or copy the spec. Use `npm run rebreak:demo` to skip recording and replay the [saved example](rebreak/example/session.ts). Run `npm test` for the Rebreak suite. The [GitHub Actions job](.github/workflows/rebreak.yml) runs the exported spec again with [stock Playwright](rebreak/check-export.mjs), renders the offline report and makes a short film with Chromium and FFmpeg.
 
-## Public playground
+## Use it on a fix
 
-The Vercel project serves the checked-in example as `index.html` and the preview as `preview.png`. This is a static deployment. Git pushes do not automatically update it. After publishing, run `npm run test:live` to check the HTTPS response, complete walkthrough, mobile interaction and preview image. The same check runs when you start the GitHub workflow manually or include `[check-live]` in a pull request description.
+Start in a project with `@playwright/test` and its Chromium build installed. Keep the clone above available and set `RB` to the absolute path of its `rebreak/cli.mjs`. This is a source checkout preview. There is no npm release.
 
-## How the comparison works
+Use disposable data. Every interaction may be repeated many times against **both** builds. Fresh browser contexts leave database state intact. The spec, Git revisions and start command must be trusted. Keep real accounts, payments and secrets out of recordings. Commands, page content, screenshots and test logs can contain sensitive values.
 
-- [Blood](engine/src/history.blood) scans an ordered path once. It separates the first failure, the current incident, recoveries and the last pixel edit. A missing render preserves its position in the sequence. A gap can hide a fix, so the report shows a range when a boundary is uncertain.
-- [Text coverage](engine/src/ink.blood) compares four aligned RGBA crops with the text and the suspected cover independently switched on and off. A full match passes, complete loss of the reference ink fails, and partial or ambiguous results stay unknown.
-- [Playwright](capture.mjs) renders a static HTML ticket in Chromium at 768 × 360. [Git](fixture.mjs) supplies the actual patches. The [offline viewer](viewer.html) calls the same freestanding WebAssembly module through a small [JavaScript bridge](bridge.mjs).
-- [Tests](history.test.mjs) check every nonempty sequence of up to eight pass, fail or unknown observations against all ways to fill the gaps, plus 512 randomized cases up to 256 revisions. [Browser tests](browser.test.mjs) cover clipping, a transparent overlay, moving text, a hidden edit, a capture gap, local import, the mobile layout, and both replays. TypeScript is the independent reference used in tests.
+### 1. Use the existing actions
 
-## Limits
+Save literal actions from one Playwright interaction in `session.ts`. Rebreak also accepts complete **Ran Playwright code** blocks from Playwright CLI or a single action-only Playwright test. The TypeScript parser accepts a small set of literal actions including navigation, click, fill, press, hover and select.
 
-The fixture has one known potential obstruction and static text on a flat background. Matching all expected pixels does not establish readability for low-contrast text. The comparison assumes consistent rendering conditions and a linear revision path. A single screenshot cannot reveal its history.
+```ts
+await page.goto('/')
+await page.getByRole('button', { name: 'Remove' }).click()
+await page.getByRole('button', { name: 'Undo' }).click()
+```
+
+To capture as you go, prefix Playwright CLI commands with `node "$RB" record session.ts --`. Use one new file per session. For example, with Chrome installed and an app already running, you can use the following commands.
+
+```sh
+node "$RB" record session.ts -- -s=cart open http://127.0.0.1:4173 --browser=chrome
+node "$RB" record session.ts -- -s=cart snapshot
+node "$RB" record session.ts -- -s=cart click '#remove'
+node "$RB" record session.ts -- -s=cart click '#undo'
+node "$RB" record session.ts -- -s=cart close
+```
+
+You can use the current snapshot's element refs instead of selectors. Inspection commands stay out of the recording. For bundled Chromium see the [demo driver](rebreak/example/record-checkout.mjs). The wrapper cannot see a different agent's private session. Run `node "$RB" init` inside a project to install opt-in [agent instructions](rebreak/SKILL.md) there.
+
+### 2. Generate a test
+
+```sh
+node "$RB" make session.ts \
+  --before http://127.0.0.1:4173 --after http://127.0.0.1:4174 \
+  --expect '$48.00' --title 'Undo restores the cart total'
+```
+
+Add `--weak path/to/existing.spec.ts` to run the old test first. For a single test file with several tests, use `verify` separately with `--grep`. When both builds are committed you can replace the two URL flags with `--before-ref HEAD^ --after-ref HEAD --start 'node server.mjs'`. Rebreak creates temporary detached Git worktrees. Each start command must handle dependencies and serve the app in the foreground on `127.0.0.1:$PORT`.
+
+| What to check | Extra options for make |
+| --- | --- |
+| Text at a specific locator | `--target 'page.getByTestId("total")' --expect '$48.00'` |
+| Form value | `--check value --target 'page.getByLabel("Name")' --expect 'Ada'` |
+| Wrapped number | `--check lines --target 'page.locator("main p")' --width 347 --expect 1` |
+| Wait for UI readiness | `--ready 'page.getByRole("heading")'` |
+
+Without a target, Rebreak looks for one differing visible text-only element with a unique shared `data-testid`. Without `--expect`, it proposes the fixed build's result. **Review the expectation against the actual requirement.** Two builds can differ for reasons unrelated to the fix.
+
+### 3. Keep the test
+
+Inspect `regression.spec.ts` and copy it into your suite with its Playwright `baseURL` set. The spec imports only `@playwright/test`. For a standalone recheck of one existing test, use the following command.
+
+```sh
+node "$RB" verify tests/cart.spec.ts --grep 'Undo restores' \
+  --before http://127.0.0.1:4173 --after http://127.0.0.1:4174
+```
+
+| Verdict | Meaning | Exit |
+| --- | --- | --- |
+| `caught` | The same test failed on the broken build and passed on the fix. | 0 |
+| `missed` | It passed on both builds at the same checkpoints. | 1 |
+| `regressed` | It passed before and failed after. | 1 |
+| `inconclusive` | The comparison didn't establish a stable result. | 2 |
+
+## How it decides
+
+1. Replay each build twice in fresh browser contexts. Require a stable difference on the same route.
+2. Keep the first navigation. Remove groups of actions, then individual actions. Accept a cut only if both observed results survive. The default budget is 48 candidates. This can leave a longer solution than the global minimum.
+3. Take viewport screenshots and target crops. Emit the test and run that file through Playwright Test twice per build with retries disabled. Verify that the failed assertion matches the observation. Changed spec contents, inconsistent outcomes, missing locators, failed navigation and setup errors can invalidate the result.
+4. Keep `evidence.json` with each attempt, the spec hash and assertion details. The optional original test has its own `original.json`. Early failures produce `error.json`. The HTML report is self-contained.
+
+This prototype supports one Chromium page, literal actions and one final checkpoint. Use `--locale`, `--width` and `--height` to reproduce a specific environment. The line check counts distinct text row positions for simple horizontal text with consistent typography. It expects the same text on both builds. General occlusion, multi-tab sessions, arbitrary helper code, server-side state reset and project-specific Playwright setup are outside this version. Run the exported test in your normal suite before merging it.
+
+## Background
+
+[The earlier comparison](numbers/RESULTS.md) found that an agent using stock Playwright could already identify all three visual reproductions. That's why Rebreak focuses on leaving a small, verified regression test behind. The [BlameFrame train fixture and Blood engine](LEGACY.md) remain available separately.
+
+[MIT license for Rebreak](rebreak/LICENSE)

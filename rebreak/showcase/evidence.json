@@ -1,0 +1,175 @@
+{
+  "spec": "out/rebreak/regression.spec.ts",
+  "specSha256": "86ccc25840bddf816e8d13950a4d61b6743b66714876e18594f90243c4718a87",
+  "targets": {
+    "before": "http://127.0.0.1:39141/",
+    "after": "http://127.0.0.1:35187/"
+  },
+  "before": [
+    {
+      "test": "probe.spec.mjs › Undo restores the cart total",
+      "checkpoints": [
+        "out/rebreak/regression.spec.ts:10:24:Expect \"toBeVisible\":getByTestId('total')",
+        "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')"
+      ],
+      "screenshots": [
+        "out/rebreak/verify-KUgSPe/before-1/artifacts/probe-Undo-restores-the-cart-total/test-failed-1.png"
+      ],
+      "status": "failed",
+      "reason": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('total')\nExpected: \"$48.00\"\nReceived: \"$0.00\"\nTimeout:  2000ms",
+      "checkpoint": "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')",
+      "signature": "4a6871aa8c12f456c01efe000a8011a62d39816149adc733e697c16744bc9b26"
+    },
+    {
+      "test": "probe.spec.mjs › Undo restores the cart total",
+      "checkpoints": [
+        "out/rebreak/regression.spec.ts:10:24:Expect \"toBeVisible\":getByTestId('total')",
+        "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')"
+      ],
+      "screenshots": [
+        "out/rebreak/verify-KUgSPe/before-2/artifacts/probe-Undo-restores-the-cart-total/test-failed-1.png"
+      ],
+      "status": "failed",
+      "reason": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('total')\nExpected: \"$48.00\"\nReceived: \"$0.00\"\nTimeout:  2000ms",
+      "checkpoint": "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')",
+      "signature": "4a6871aa8c12f456c01efe000a8011a62d39816149adc733e697c16744bc9b26"
+    }
+  ],
+  "after": [
+    {
+      "test": "probe.spec.mjs › Undo restores the cart total",
+      "checkpoints": [
+        "out/rebreak/regression.spec.ts:10:24:Expect \"toBeVisible\":getByTestId('total')",
+        "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    },
+    {
+      "test": "probe.spec.mjs › Undo restores the cart total",
+      "checkpoints": [
+        "out/rebreak/regression.spec.ts:10:24:Expect \"toBeVisible\":getByTestId('total')",
+        "out/rebreak/regression.spec.ts:11:24:Expect \"toHaveText\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    }
+  ],
+  "verdict": "caught",
+  "check": "text",
+  "original": "missed",
+  "changes": {
+    "before": "$0.00",
+    "after": "$48.00",
+    "route": "/",
+    "locator": "page.getByTestId(\"total\")"
+  },
+  "inferred": false,
+  "actions": [
+    {
+      "label": "Open /",
+      "kept": true
+    },
+    {
+      "label": "Click Shipping",
+      "kept": false
+    },
+    {
+      "label": "Click Done",
+      "kept": false
+    },
+    {
+      "label": "Click Gift note",
+      "kept": false
+    },
+    {
+      "label": "Fill Gift message",
+      "kept": false
+    },
+    {
+      "label": "Click Done",
+      "kept": false
+    },
+    {
+      "label": "Click Remove",
+      "kept": true
+    },
+    {
+      "label": "Click Undo",
+      "kept": true
+    },
+    {
+      "label": "Click Returns",
+      "kept": false
+    },
+    {
+      "label": "Click Done",
+      "kept": false
+    }
+  ],
+  "attempts": [
+    {
+      "ids": [
+        0,
+        6,
+        7,
+        8,
+        9
+      ],
+      "same": true
+    },
+    {
+      "ids": [
+        0
+      ],
+      "same": false,
+      "reason": "No distinct text at a shared checkpoint. Supply --target or check the recording."
+    },
+    {
+      "ids": [
+        0,
+        8,
+        9
+      ],
+      "same": false,
+      "reason": "No distinct text at a shared checkpoint. Supply --target or check the recording."
+    },
+    {
+      "ids": [
+        0,
+        6,
+        7
+      ],
+      "same": true
+    },
+    {
+      "ids": [
+        0,
+        7
+      ],
+      "same": false,
+      "reason": "locator.click: Timeout 900ms exceeded."
+    },
+    {
+      "ids": [
+        0,
+        6
+      ],
+      "same": false,
+      "reason": "No distinct text at a shared checkpoint. Supply --target or check the recording."
+    }
+  ],
+  "kept": [
+    0,
+    6,
+    7
+  ],
+  "complete": true,
+  "durationMs": 19320,
+  "revisions": {
+    "beforeRef": "30f5cece53ad48a29c642e7fbe6264a12e8f59c5",
+    "afterRef": "d2e30f6ab7c1a929cda7160d76c3c5eb8e3225fa"
+  }
+}

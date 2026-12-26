@@ -1,0 +1,10 @@
+await page.goto("/");
+await page.getByRole("button", {"name":"Shipping"}).click();
+await page.getByRole("button", {"name":"Done"}).click();
+await page.getByRole("button", {"name":"Gift note"}).click();
+await page.getByRole("textbox", {"name":"Gift message"}).fill("For Sam");
+await page.getByRole("button", {"name":"Done"}).click();
+await page.getByRole("button", {"name":"Remove"}).click();
+await page.getByRole("button", {"name":"Undo"}).click();
+await page.getByRole("button", {"name":"Returns"}).click();
+await page.getByRole("button", {"name":"Done"}).click();

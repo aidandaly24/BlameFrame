@@ -1,0 +1,53 @@
+{
+  "spec": "rebreak/example/visibility.spec.ts",
+  "specSha256": "28048cc5bb253dd96d6d873efb57978bb8363eee89b949a9594293e92db0864d",
+  "targets": {
+    "before": "http://127.0.0.1:39141/",
+    "after": "http://127.0.0.1:35187/"
+  },
+  "before": [
+    {
+      "test": "probe.spec.mjs › Undo restores the bag",
+      "checkpoints": [
+        "rebreak/example/visibility.spec.ts:7:63:Expect \"toBeVisible\":getByRole('heading', { name: 'Dome lamp' })",
+        "rebreak/example/visibility.spec.ts:8:43:Expect \"toBeVisible\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    },
+    {
+      "test": "probe.spec.mjs › Undo restores the bag",
+      "checkpoints": [
+        "rebreak/example/visibility.spec.ts:7:63:Expect \"toBeVisible\":getByRole('heading', { name: 'Dome lamp' })",
+        "rebreak/example/visibility.spec.ts:8:43:Expect \"toBeVisible\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    }
+  ],
+  "after": [
+    {
+      "test": "probe.spec.mjs › Undo restores the bag",
+      "checkpoints": [
+        "rebreak/example/visibility.spec.ts:7:63:Expect \"toBeVisible\":getByRole('heading', { name: 'Dome lamp' })",
+        "rebreak/example/visibility.spec.ts:8:43:Expect \"toBeVisible\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    },
+    {
+      "test": "probe.spec.mjs › Undo restores the bag",
+      "checkpoints": [
+        "rebreak/example/visibility.spec.ts:7:63:Expect \"toBeVisible\":getByRole('heading', { name: 'Dome lamp' })",
+        "rebreak/example/visibility.spec.ts:8:43:Expect \"toBeVisible\":getByTestId('total')"
+      ],
+      "screenshots": [],
+      "status": "passed",
+      "reason": "All assertions passed"
+    }
+  ],
+  "verdict": "missed"
+}

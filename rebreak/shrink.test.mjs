@@ -28,3 +28,10 @@ test('generated assertions stay literal, portable and readable',()=>{
   assert.ok(spec.includes(JSON.stringify('a "quoted" price')))
   assert.doesNotMatch(spec,/rebreak|https?:\/\//i)
 })
+
+test('form assertions preserve meaningful whitespace',()=>{
+  const field=value=>({route:'/',fields:new Map([['input',value]])})
+  const pair=[field('Ada Lovelace'),field('Ada  Lovelace'),true]
+  assert.throws(()=>selectDifference(...pair,'Ada Lovelace','value'))
+  assert.equal(selectDifference(...pair,'Ada  Lovelace','value').after,'Ada  Lovelace')
+})

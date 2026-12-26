@@ -35,7 +35,7 @@ async function observe(page, target, check) {
       if(!text || count==='0') throw Error('No rendered text for line check')
       return [[target.code,count],['@text',text]]
     }
-    if(check==='value') return [[target.code,normalize(await el.inputValue())]]
+    if(check==='value') return [[target.code,await el.inputValue()]]
     return [[target.code,normalize(await el.textContent())]]
   }
   const leaves=await page.locator('[data-testid]').evaluateAll(nodes => nodes.map(el => ({
@@ -75,7 +75,7 @@ async function run(browser, baseURL, actions, target, options, screenshot) {
   } finally { await context.close() }
 }
 
-export function selectDifference(before,after,target,expected) {
+export function selectDifference(before,after,target,expected,check='text') {
   if(before.route!==after.route) throw Error('The two builds landed on different routes')
   const differences=[...after.fields].filter(([key,text]) =>
     before.fields.has(key) && before.fields.get(key)!==text)
@@ -86,7 +86,7 @@ export function selectDifference(before,after,target,expected) {
   const previous=before.fields.get(locator)
   if(!value || !previous || Math.max(value.length,previous.length)>240)
     throw Error('Use a short, nonempty text checkpoint')
-  if(expected!==undefined && value!==normalize(expected)) throw Error('The fixed build does not show --expect')
+  if(expected!==undefined && value!==(check==='value' ? expected : normalize(expected))) throw Error('The fixed build does not show --expect')
   if(!target) parseLocator(locator)
   if(before.fields.has('@text') && before.fields.get('@text')!==after.fields.get('@text'))
     throw Error('A line check needs the same text on both builds')
@@ -129,7 +129,7 @@ export async function reduce({
   async function pair(steps, capture=false) {
     const b=await run(browser,before,steps,checkpoint,options,capture)
     const a=await run(browser,after,steps,checkpoint,options,capture)
-    const changes=selectDifference(b,a,checkpoint,expected)
+    const changes=selectDifference(b,a,checkpoint,expected,check)
     return {changes,images:{before:b.image,after:a.image},crops:{before:b.crop,after:a.crop}}
   }
   try {
