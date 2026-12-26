@@ -1,0 +1,8 @@
+Package {
+    name: "blameframe"
+    src: "src"
+    entry: "blameframe.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bf_*"] }
+}
