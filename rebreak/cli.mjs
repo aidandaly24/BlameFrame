@@ -19,6 +19,7 @@ Use only disposable data, trusted revisions and scripts. Actions are repeated.
 
 make options
   --target 'page.getByTestId("total")'   default: one changed text-only test ID
+  --check text|value|lines               value and lines require --target
   --expect '$48.00'                      otherwise propose the fixed version's text
   --ready 'page.getByRole("heading")'    wait for a specific UI checkpoint
   --title TEXT  --width 1280  --height 800  --locale en-US
@@ -28,7 +29,7 @@ both commands
 Exit codes: 0 caught, 1 missed or regressed, 2 inconclusive or invalid input.`
 
 const string={type:'string'}
-const fields='before after before-ref after-ref start out repeat timeout title weak grep width height locale settle step-timeout budget target expect ready'.split(' ')
+const fields='before after before-ref after-ref start out repeat timeout title weak grep width height locale settle step-timeout budget target expect ready check'.split(' ')
 function integer(a,key,fallback,min=1,max=600000) {
   const n=Number(a[key]??fallback)
   if(!Number.isSafeInteger(n)||n<min||n>max) throw Error('Invalid --'+key)
@@ -73,7 +74,7 @@ export async function main(args) {
       return result
     }
     return prove({...opts,flow:path,title:a.title||'Regression check',weak:a.weak,
-      target:a.target,expected:a.expect,ready:a.ready,locale:a.locale||'en-US',
+      target:a.target,check:a.check,expected:a.expect,ready:a.ready,locale:a.locale||'en-US',
       viewport:{width:integer(a,'width',1280,1,4096),height:integer(a,'height',800,1,4096)},
       settle:integer(a,'settle',150,0),stepTimeout:integer(a,'step-timeout',1800),budget:integer(a,'budget',48,0,500)})
   }

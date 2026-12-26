@@ -23,9 +23,12 @@ export async function prove(options) {
   const result=await compare(file)
   // A different failing assertion (e.g. hidden instead of wrong value) is
   // not evidence that the reduced script reproduced the measured discrepancy.
-  if(result.verdict==='caught' && result.before.some(run=>!run.checkpoint?.includes('toHaveText'))) {
+  const check=options.check||'text'
+  const matcher={text:'toHaveText',lines:'toBe',value:'toHaveValue'}[check]
+  if(result.verdict==='caught' && result.before.some(run=>
+    !run.checkpoint?.includes(matcher) || !run.reason.includes(JSON.stringify(changes.before)))) {
     result.verdict='inconclusive'
-    result.reason='The generated assertion did not fail on the selected text check.'
+    result.reason='The generated assertion did not fail on the observed checkpoint and value.'
   }
   const proof={
     title,verdict:result.verdict,original:original?.verdict??null,repeat,
@@ -34,7 +37,7 @@ export async function prove(options) {
     before:{status:sideStatus(result.before),image:images.before,actual:changes.before},
     after:{status:sideStatus(result.after),image:images.after,actual:changes.after}
   }
-  const evidence={...result,original:original?.verdict??null,changes,inferred,actions,attempts,kept,complete,
+  const evidence={...result,check,original:original?.verdict??null,changes,inferred,actions,attempts,kept,complete,
     durationMs:proof.durationMs,revisions:options.revisions??null}
   await Promise.all([
     writeFile(join(out,'proof.json'),json(proof)),
