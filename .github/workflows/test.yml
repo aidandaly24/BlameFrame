@@ -1,0 +1,47 @@
+name: BlameFrame
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install Blood for the WebAssembly engine
+        if: hashFiles('engine/package.blood') != ''
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blood"
+          cd "$RUNNER_TEMP/blood"
+          curl --retry 3 --fail --silent --show-error --location https://github.com/anomalyco/blood/releases/download/v0.0.23/blood-0.0.23-linux-x86_64.tar.gz -o blood.tar.gz
+          echo '22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a  blood.tar.gz' | sha256sum -c -
+          tar -xzf blood.tar.gz
+          ./blood --version
+          echo "$PWD" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y clang-19 lld-19
+          echo 'BLOOD_CC=clang-19' >> "$GITHUB_ENV"
+          echo 'BLOOD_WASM_LD=wasm-ld-19' >> "$GITHUB_ENV"
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run build --if-present
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run demo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BlameFrame-demo
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
