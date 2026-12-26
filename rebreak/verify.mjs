@@ -17,7 +17,7 @@ const hash = data => createHash('sha256').update(data).digest('hex')
 const observer = `
 import { test } from ${json(import.meta.resolve("@playwright/test"))}
 let visited, errors
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ context, page }) => {
   visited = false
   errors = []
   context.on('weberror', e => errors.push(e.error().message))
@@ -27,10 +27,11 @@ test.beforeEach(async ({ context }) => {
   context.on('response', res => {
     if (!res.request().isNavigationRequest()) return
     if (res.status() >= 400) errors.push('Navigation returned HTTP ' + res.status())
-    if (res.ok() && new URL(res.url()).origin === targetOrigin) visited = true
+    if (res.frame() === page.mainFrame()) visited = res.ok() && new URL(res.url()).origin === targetOrigin
   })
 })
-test.afterEach(async ({}, info) => {
+test.afterEach(async ({ page }, info) => {
+  if (page.isClosed() || new URL(page.url()).origin !== targetOrigin) visited = false
   await info.attach('rebreak-navigation', { body: JSON.stringify({ visited, errors }), contentType: 'application/json' })
 })
 `
