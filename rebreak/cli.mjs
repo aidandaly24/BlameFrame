@@ -4,11 +4,12 @@ import { mkdir, readFile, writeFile, mkdtemp } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { verify, withRevisions } from './verify.mjs'
-import { prove } from './proof.mjs'
+import { prove } from './prove.mjs'
 
 const usage=`Rebreak • Check whether a test notices a fix
   rebreak verify test.spec.ts --before URL --after URL [--grep name]
   rebreak make session.ts --before URL --after URL [--weak old.spec.ts]
+  rebreak record session.ts -- [-s=name] open URL [--browser=chrome]
   rebreak init                   install a project-local agent skill
   rebreak demo                   run the included checkout
 
@@ -96,5 +97,10 @@ export async function main(args) {
   if(result.verdict==='inconclusive') console.error(result.reason??[...result.before,...result.after].find(r=>r.status==='inconclusive')?.reason??'The comparison did not isolate a single stable failure.')
   return {caught:0,missed:1,regressed:1,inconclusive:2}[result.verdict]
 }
-try { process.exitCode=await main(process.argv.slice(2)) }
+try {
+  if(process.argv[2]==='record') {
+    const {record}=await import('./record.mjs')
+    process.exitCode=await record(process.argv.slice(3))
+  } else process.exitCode=await main(process.argv.slice(2))
+}
 catch(e) { console.error('Rebreak: '+e.message); process.exitCode=2 }

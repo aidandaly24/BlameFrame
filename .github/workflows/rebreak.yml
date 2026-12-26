@@ -21,6 +21,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run rebreak:demo
       - run: node rebreak/check-report.mjs
+      - run: node --test rebreak/record.test.mjs
+        if: always()
       - name: Collect demo evidence for review
         if: always()
         run: |
