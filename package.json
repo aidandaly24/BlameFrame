@@ -9,6 +9,7 @@
     "test": "node history.test.mjs",
     "demo": "node demo.mjs",
     "test:browser": "node browser.test.mjs",
+    "test:live": "node scripts/live.mjs",
     "build": "sh scripts/build.sh",
     "snapshot": "node browser.test.mjs --snapshot"
   },
