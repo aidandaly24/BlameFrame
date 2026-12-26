@@ -52,7 +52,10 @@ export function fixture() {
       if (!revisions.some(r => r.sha === sha)) throw new Error('Unknown revision')
       // Apply the inverse of the measured boundary to the latest tree.
       git('revert', '--no-commit', sha)
-      return source(null)
+      const snapshot = source(null)
+      // Isolate each experiment on our disposable fixture, never the caller's tree.
+      git('restore', '--source=HEAD', '--staged', '--worktree', '--', 'ticket.html', 'layout.css', 'theme.css')
+      return snapshot
     }
     return { revisions, source, reverse, dispose }
   } catch (error) {

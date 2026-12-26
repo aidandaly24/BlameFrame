@@ -17,6 +17,8 @@ try {
   assert.deepEqual(report.states, ['pass', 'fail', 'pass', 'fail', 'fail', 'fail'])
   assert.equal(report.current.through, 3)
   assert.equal(report.first.through, 1)
+  assert.equal(data.control.sha, frames[4].sha)
+  assert.equal(data.control.checks.fare.state, 'fail')
   assert.equal(replay.sha, frames[3].sha)
   assert.equal(replay.checks.fare.state, 'pass')
   assert.ok(frames.every(f => f.checks.schedule.state === 'pass'))
@@ -28,6 +30,7 @@ try {
   }
   // The latest button color must survive the layout reversal.
   assert.equal(color(frames.at(-1).src, pin.x, pin.y), 0x195be1ff)
+  assert.equal(color(data.control.src, pin.x, pin.y), 0x175748ff)
   assert.equal(color(replay.src, viewport.width - 95, pin.y), 0x195be1ff)
 
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: 'en-US' })
@@ -70,13 +73,26 @@ try {
   assert.match(await page.locator('#events').innerText(), /First failure\s*r2/)
   assert.match(await page.locator('#proof').innerText(), /inset-inline-start/)
   assert.equal(await page.locator('#proof img').count(), 4)
+  await page.getByRole('button', {name:/Undo r5/}).click()
+  assert.equal(await page.locator('#message').textContent(), 'Fare · Hidden')
+  await page.getByRole('button', {name:/Undo r4/}).click()
+  assert.equal(await page.locator('#message').textContent(), 'Fare · Visible')
+  await page.getByRole('button', {name:'Latest build',exact:true}).click()
   // Capture only the built-in synthetic fixture for visual review of this branch.
   if (process.env.GITHUB_ACTIONS) {
-    await page.setViewportSize({width:1152,height:825})
-    const shot = await page.screenshot({type:'png'})
+    await page.getByRole('button', {name:/Undo r4/}).click()
+    await page.setViewportSize({width:1152,height:875})
+    await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur() })
+    const height = Math.ceil((await page.locator('#strip').boundingBox()).y + (await page.locator('#strip').boundingBox()).height + 22)
+    const shot = await page.screenshot({type:'png', clip:{x:0,y:0,width:1152,height}})
     const png = shot.toString('base64')
     console.log('::group::Rendered ticket preview')
     for (const line of png.match(/.{1,4096}/g)) console.log('PREVIEW_PNG ' + line)
+    console.log('::endgroup::')
+    const { readFileSync } = await import('node:fs')
+    const encoded = readFileSync(join(out,'index.html')).toString('base64')
+    console.log('::group::Offline example for fixture review')
+    for (const line of encoded.match(/.{1,4096}/g)) console.log('EXAMPLE_HTML ' + line)
     console.log('::endgroup::')
   }
   await page.getByRole('button', { name: /First failure/ }).click()

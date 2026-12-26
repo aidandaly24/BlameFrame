@@ -64,6 +64,10 @@ summary{cursor:pointer}
 #events button .swatch{width:1rem;height:1rem;border:1px solid #8a9294;border-radius:3px;flex:none}
 .grid figure,.pair figure{min-width:0}
 @media(max-width:740px){header .row code{font-size:11px}#strip button{padding:8px}}
+#experiment{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+#experiment button{font-size:13px;padding:8px 11px}
+#experiment:empty{display:none}
+#revision{font-weight:650}
 </style>
 </head>
 <body>
@@ -78,6 +82,7 @@ summary{cursor:pointer}
 <figure>
 <canvas width="560" height="360" id="shot" aria-label="Ticket screenshot. Click to inspect a pixel or use the target buttons."></canvas>
 <div class="row"><code id="revision"></code><small id="message"></small></div>
+<div id="experiment" aria-label="Replay a single reversal"></div>
 </figure>
 <aside>
 <h2 id="question">Inspect the latest build</h2>
@@ -123,13 +128,24 @@ function figure(src, caption) {
   fig.append(img, el('figcaption', caption))
   return fig
 }
-let index = frames.length - 1, target = null, pin = null, selected = null
+let index = frames.length - 1, target = null, pin = null, selected = null, preview = null
+const alternatives = [example.control, example.replay].filter(Boolean)
+function visit(i) {
+  preview = null
+  index = i
+  render()
+}
 let images = []
 const sample = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
 sample.canvas.width = sample.canvas.height = 1
 
 async function start() {
   byId('context').textContent = context
+  for (const item of alternatives) {
+    item.image = new Image()
+    item.image.src = item.src
+    await item.image.decode()
+  }
   for (const frame of frames) {
     if (!frame.src) { images.push(null); continue }
     const img = new Image()
@@ -180,7 +196,7 @@ async function loadPngs(files) {
   context = 'local'
   targets = []
   replay = null
-  pin = target = selected = null
+  pin = target = selected = preview = null
   index = frames.length - 1
   canvas.width = w
   canvas.height = h
@@ -210,16 +226,17 @@ document.addEventListener('keydown', event => {
   if (event.altKey || event.metaKey || event.ctrlKey) return
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault()
-    index = Math.max(0, Math.min(frames.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)))
-    render()
+    visit(Math.max(0, Math.min(frames.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1))))
   }
 })
 function pick(next) {
+  preview = null
   target = next
   selected = null
   render()
 }
 function inspect(x,y) {
+  if (preview) { visit(frames.length - 1); return }
   pin = {x,y}
   const boxKey = targets.find(key => {
     const check = frames[index].checks[key], b = check?.box
@@ -247,9 +264,10 @@ function render() {
   const report = analyze(slots, context)
   const frame = frames[index], local = context === 'local'
   ctx.clearRect(0,0,canvas.width,canvas.height)
-  if (images[index]) ctx.drawImage(images[index],0,0)
+  if (preview) ctx.drawImage(preview.image,0,0)
+  else if (images[index]) ctx.drawImage(images[index],0,0)
   else { ctx.fillStyle = '#4b5657'; ctx.font = '17px system-ui'; ctx.fillText('No capture for this revision', 25, 50) }
-  const box = frame.checks[target]?.box
+  const box = (preview ?? frame).checks[target]?.box
   if (box) {
     ctx.lineWidth = 2
     ctx.strokeStyle = '#ff6934'
@@ -262,10 +280,31 @@ function render() {
   }
   byId('revision').textContent = local ? 'Image ' + (index + 1) : rev(index) + ' · ' + frame.sha.slice(0,7)
   byId('message').textContent = frame.label
+  const experiment = byId('experiment')
+  experiment.replaceChildren()
+  if (target === 'fare' && report.current?.exact && replay && !local) {
+    const option = (label, item) => button(label, () => {
+      index = frames.length - 1
+      preview = item
+      selected = null
+      render()
+    }, preview === item && index === frames.length - 1)
+    experiment.append(option('Latest build', null))
+    for (const item of alternatives) {
+      const i = frames.findIndex(f => f.sha === item.sha)
+      const title = 'Undo ' + rev(i) + (item === replay ? ' · layout' : ' · color')
+      experiment.append(option(title, item))
+      if (item === preview) {
+        byId('revision').textContent = 'Latest with ' + rev(i) + ' reversed'
+        byId('message').textContent = 'Fare · ' + names[item.checks.fare.state]
+      }
+    }
+  }
+  byId('question').textContent = local ? 'Pixel history' : preview ? 'Replay on the latest build' : 'Inspect the latest build'
   byId('targets').replaceChildren(...targets.map(t => button(titles[t], () => pick(t), t === target)))
   byId('legend').textContent = target ? titles[target] + ' · ink coverage' : 'Oldest to newest'
   byId('strip').replaceChildren(...frames.map((f,i) => {
-    const b = button(rev(i) + '  ', () => { index = i; render() }, index === i)
+    const b = button(rev(i) + '  ', () => { visit(i) }, index === i)
     b.title = f.label
     b.append(el('code', local ? '' : f.sha.slice(0,7)), el('small', local ? f.label : target ? names[report.states[i]] : f.src ? 'Captured' : 'Missing'))
     b.dataset.state = target ? report.states[i] : ''
@@ -285,7 +324,7 @@ function render() {
       pair.className = 'pair'
       for (const i of [after,through]) {
         const rgba = '#' + slots[i].pixel.toString(16).padStart(8,'0').toUpperCase()
-        const action = button(rev(i) + ' · ' + frames[i].label, () => { index = i; render() }, index === i)
+        const action = button(rev(i) + ' · ' + frames[i].label, () => { visit(i) }, index === i)
         const swatch = el('span')
         swatch.className = 'swatch'
         swatch.style.backgroundColor = rgba
@@ -297,12 +336,12 @@ function render() {
     }
   } else if (!target) answer.append(el('p', 'Select a recorded label above, or go back to a revision where you can see it and click it.'))
   else {
-    const status = report.latest === 'fail' ? 'Hidden in the latest build' :
+    const status = preview ? names[preview.checks.fare.state] + ' after reversal' : report.latest === 'fail' ? 'Hidden in the latest build' :
       report.latest === 'pass' ? 'Visible in the latest build' : 'Latest visibility unknown'
     answer.append(el('h3', titles[target] + ' · ' + status))
     const focus = selected ?? report.current
     function event(title, b) {
-      const jump = button(title, () => { selected = b; index = b.through; render() })
+      const jump = button(title, () => { selected = b; visit(b.through) })
       jump.append(el('code', boundaryText(b)))
       events.append(jump)
     }
@@ -341,7 +380,7 @@ function render() {
   else if (p.kind === 'changed') {
     const b = p.boundary
     pixel.append(el('span','Last pixel edit · ' + boundaryText(b)),el('br'))
-    if (b.exact) pixel.append(button(frames[b.through].label, () => { index = b.through; render() }))
+    if (b.exact) pixel.append(button(frames[b.through].label, () => { visit(b.through) }))
   } else pixel.textContent = p.kind === 'unknown' ? 'Last pixel edit unknown.' : 'No pixel change observed.'
 }
 start().catch(error => { byId('answer').textContent = 'Could not open captures. ' + error.message })

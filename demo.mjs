@@ -14,7 +14,7 @@ export async function run(browser, out = 'out', capturePage = capture) {
     page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: 'en-US' })
     await page.route('**/*', route => route.abort())
     const context = contextKey(browser)
-    const frames = []
+    const frames = [], rasters = []
     const manifest = []
     for (const revision of repo.revisions) {
       let image
@@ -22,27 +22,36 @@ export async function run(browser, out = 'out', capturePage = capture) {
         image = await capturePage(page, repo.source(revision.sha))
       } catch (error) {
         console.warn('Missed', revision.sha, error.message)
+        rasters.push(null)
         frames.push({ ...revision, context: null, checks: {}, src: null })
         continue
       }
+      rasters.push(image.rgba)
       const png = 'r' + (frames.length + 1) + '.png'
       writeFileSync(join(out, png), image.png)
       manifest.push({ sha: revision.sha, label: revision.label, png })
       frames.push({ ...revision, context, checks: image.checks,
         src: 'data:image/png;base64,' + image.png.toString('base64') })
     }
-    const report = analyze(frames.map(frame => ({
-      ...frame, state: frame.checks.fare?.state ?? 'unknown'
+    // Compare one point inside the most recently visible fare with the ink history.
+    // Both candidates come from observations, never from commit names or ordinals.
+    const box = frames.findLast(f => f.checks.fare?.state === 'pass')?.checks.fare.box
+    const offset = box ? 4 * ((box.y + 8) * viewport.width + box.x + 8) : null
+    const report = analyze(frames.map((frame, i) => ({
+      ...frame, state: frame.checks.fare?.state ?? 'unknown',
+      pixel: offset === null ? null : rasters[i]?.readUInt32BE(offset)
     })), context)
-    let replay = null
-    if (report.current?.exact) {
-      const sha = frames[report.current.through].sha
-      const corrected = await capture(page, repo.reverse(sha))
-      writeFileSync(join(out, 'replay.png'), corrected.png)
-      replay = { sha, checks: corrected.checks,
-        src: 'data:image/png;base64,' + corrected.png.toString('base64') }
+    async function undo(boundary, file) {
+      const sha = frames[boundary.through].sha
+      const snapshot = await capture(page, repo.reverse(sha))
+      writeFileSync(join(out, file), snapshot.png)
+      return { sha, checks: snapshot.checks, src: 'data:image/png;base64,' + snapshot.png.toString('base64') }
     }
-    const data = { frames, replay, context, targets }
+    const replay = report.current?.exact ? await undo(report.current, 'replay.png') : null
+    const paint = report.pixel.kind === 'changed' ? report.pixel.boundary : null
+    const control = replay && paint?.exact && paint.through > report.current.through
+      ? await undo(paint, 'pixel-replay.png') : null
+    const data = { frames, replay, control, context, targets }
     // Keep missed slots in the evidence. A legacy PNG manifest cannot express gaps.
     if (manifest.length === frames.length) {
       writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2))
