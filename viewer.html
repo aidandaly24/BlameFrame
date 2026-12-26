@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'">
 <title>BlameFrame · Ticket history</title>
 <style>
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ summary{cursor:pointer}
 <section id="proof"></section>
 <footer><details><summary>How this check works</summary>
 <p>We remove the text ink and compare the changed pixels with an unobstructed reference in the same revision. Partial changes stay unknown. This tests coverage on a static fixture. Human readability and contrast are outside the check.</p>
-<code id="context"></code></details></footer>
+<p>Blood · WebAssembly · All comparisons run locally.</p><code id="context"></code></details></footer>
 </main>
 <script>
 /*ENGINE*/

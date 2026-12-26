@@ -5,5 +5,6 @@ cd "$(dirname "$0")/../engine"
 mkdir -p ../out
 blood --version
 blood check
+blood lint
 blood test --release
-blood build blameframe.root --target wasm32-unknown-unknown --emit cdylib --export-memory --release --opt 3 -o ../out/blameframe.wasm
+blood build blameframe.root --target wasm32-unknown-unknown --emit cdylib --release --opt 3 -o ../out/blameframe.wasm

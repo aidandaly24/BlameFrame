@@ -1,5 +1,5 @@
 import { PNG } from 'pngjs'
-import { measureInk } from './ink.ts'
+import { measureInk } from './engine.mjs'
 
 export const viewport = { width: 560, height: 360 }
 export const targets = ['fare', 'schedule']

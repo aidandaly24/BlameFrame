@@ -1,5 +1,18 @@
-import { analyze } from './history.ts'
-import { measureInk } from './ink.ts'
+import { analyze as referenceHistory } from './history.ts'
+import { measureInk as referenceInk } from './ink.ts'
+import * as blood from './engine.mjs'
+
+function analyze(slots, context) {
+  const observed = blood.analyze(slots, context)
+  equal(observed, referenceHistory(slots, context), 'Blood and TypeScript history')
+  return observed
+}
+
+function measureInk(...planes) {
+  const check = blood.measureInk(...planes)
+  equal(check, referenceInk(...planes), 'Blood and TypeScript ink')
+  return check
+}
 
 function equal(actual, expected, scenario) {
   if (JSON.stringify(actual) !== JSON.stringify(expected))
@@ -95,4 +108,26 @@ equal(measureInk(button, button, ink, white).state, 'fail', 'opaque')
 equal(measureInk(crop(20, 100), crop(255, 100), ink, white).state, 'unknown', 'partial')
 equal(measureInk(white, white, white, white).state, 'unknown', 'empty reference')
 equal(measureInk(crop(21, 80), white, ink, white).state, 'unknown', 'altered color')
-console.log('All checks passed.')
+// Deterministic larger paths with independent color, context and status gaps.
+let seed = 591
+function draw(n) {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+  return Math.floor(seed / 4294967296 * n)
+}
+for (let i = 0; i < 512; i++) {
+  const length = 1 + draw(256)
+  const random = Array.from({ length }, (_, j) => ({
+    sha: String(j + 1), parent: j ? String(j) : null,
+    state: ['pass', 'fail', 'unknown'][draw(3)],
+    context: draw(9) === 0 ? null : context,
+    pixel: [null, 0, 1, 0xf0f0f0ff, 0xffffffff][draw(5)]
+  }))
+  analyze(random, context)
+  const p = Uint8Array.from({ length: 4 * length }, () => draw(256))
+  const q = p.slice()
+  if (draw(2)) q[draw(p.length)] ^= 1
+  const r = p.slice()
+  if (draw(2)) r[draw(p.length)] ^= 2
+  measureInk(p, q, r, q)
+}
+console.log('Blood/Wasm agrees with TypeScript across histories and RGBA controls.')

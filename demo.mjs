@@ -2,10 +2,9 @@ import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { stripTypeScriptTypes } from 'node:module'
 import { fixture } from './fixture.mjs'
 import { capture, contextKey, viewport, targets } from './capture.mjs'
-import { analyze } from './history.ts'
+import { analyze, inlineEngine } from './engine.mjs'
 
 export async function run(browser, out = 'out', capturePage = capture) {
   const repo = fixture()
@@ -51,7 +50,7 @@ export async function run(browser, out = 'out', capturePage = capture) {
       rmSync(join(out, 'manifest.json'), { force: true })
     }
     const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
-    const core = stripTypeScriptTypes(read('history.ts')).replace('export function analyze', 'function analyze')
+    const core = inlineEngine()
     const safe = JSON.stringify(data).replaceAll('<', '\\u003c')
     const html = read('viewer.html').replace('/*ENGINE*/', () => core).replace('/*DATA*/', () => safe)
     writeFileSync(join(out, 'index.html'), html)
