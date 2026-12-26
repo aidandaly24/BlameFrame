@@ -95,7 +95,10 @@ function measure(selector) {
 }
 
 export async function inspect(page, selector) {
-  await page.evaluate(()=>document.fonts.ready.then(()=>true))
+  await page.evaluate(async()=>{
+    await document.fonts.ready
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+  })
   const handle=await page.evaluateHandle(measure,selector)
   const rows=await handle.evaluate(items=>items.map(i=>i.info))
   return {handle,rows}
@@ -156,7 +159,9 @@ export async function confirm(page, observation, index) {
       d=await shot()
     }
   } finally { stable=await change(false,false,true)&&stable }
-  if (!stable || !a.equals(await shot())) return unknown('Text, geometry or pixels moved during the probe')
+  if (!stable) return unknown('Text or geometry changed during the probe')
+  const end=await shot()
+  if (!a.equals(end)) return unknown('Unstable crop: '+a.reduce((n,v,i)=>n+(v!==end[i]),0)+' changed channels')
   const delta=(a,b,i)=>Math.max(...[0,1,2].map(k=>Math.abs(a[i+k]-b[i+k])))>=24
   const counts=row.chars.map(ch=>{
     let seen=0, reference=0, lost=0

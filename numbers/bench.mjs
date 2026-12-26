@@ -1,10 +1,14 @@
+import { scan } from './scan.mjs'
+import { inspect, confirm, crop } from './measure.mjs'
+import { spawnSync } from 'node:child_process'
+import { strict as assert } from 'node:assert'
+import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { audit } from './stock.mjs'
 import render, { cases } from './cases.mjs'
 
-import { inspect, confirm } from './measure.mjs'
 const root = 'out/numbers'
 const views = [
   ['B6','report',true], ['N7','home',false], ['L2','store',false],
@@ -43,21 +47,31 @@ try {
     const states=grid(cases[name])
     await mkdir(out,{recursive:true})
     const open = async state=>{
-      const page=await browser.newPage({viewport:{width:state.width,height:800},locale:state.locale})
+      const page=await browser.newPage({viewport:{width:state.width,height:800},locale:state.locale,reducedMotion:'reduce'})
       await render(page,{...state,url})
       return page
     }
     const stock = await timed(()=>audit({browser,id,states,open,out}))
     const log = JSON.parse(await readFile(join(out,'observations.json'))).log
-    console.log('STOCK',JSON.stringify({id,...stock,n:log.length,errors:log.filter(x=>x.error).length,example:log[0]}))
-    const state={width:cases[name].widths[0],value:cases[name].values.at(-1),locale:cases[name].locales[0]}
-    const page=await open(state), obs=await inspect(page)
-    for (const [i,row] of obs.rows.entries()) {
-      const result=await confirm(page,obs,i)
-      console.log('SAMPLE',JSON.stringify({id,row,result}))
+    console.log('STOCK',JSON.stringify({id,...stock,n:log.length,errors:log.filter(x=>x.error).length}))
+    const dir=join(root,id,'probe')
+    const options={url,flow:'numbers/cases.mjs',out:dir,...cases[name]}
+    const test=await timed(()=>scan(browser,options,states))
+    const {findings,unknown,states:samples,dismissed,status}=test.results
+    console.log('PROBE',JSON.stringify({id,status,ms:test.ms,n:samples.length,unknown:unknown.slice(0,3),dismissed,
+      count:unknown.length,findings:findings.map(({seed,state,neighbor,candidates,target,proof})=>({seed,state,neighbor,candidates,text:target.text,kind:target.kind,proof}))}))
+    viewsById[id]={name,fixed,stock:{...stock,completed:log.length,errors:log.filter(x=>x.error).length},
+      probe:{ms:test.ms,n:samples.length,status,unknown:unknown.length,results:findings.map(({state,target,neighbor})=>({state,text:target.text,kind:target.kind,neighbor}))}}
+    for (const item of findings) {
+      const file=resolve(dir,item.test)
+      const attempt=target=>spawnSync(process.execPath,['--test',file],{encoding:'utf8',env:{...process.env,BF_URL:target},timeout:20000})
+      const red=attempt(url), green=attempt(moneyURL(name,true))
+      console.log('REPLAY',id,item.test,red.status,green.status,red.stdout.match(/UNREADABLE: [^']+/)?.[0]?.slice(0,120))
+      if (!red.stdout.includes('UNREADABLE:') || green.status!==0) console.log(red.stdout,green.stdout)
+      viewsById[id].replay={red:red.status,green:green.status,observed:red.stdout.includes('UNREADABLE:')}
+      await writeFile(join(dir,item.test+'.log'),red.stdout+'\n'+green.stdout)
     }
-    await page.context().close()
-    viewsById[id]={stock}
     await write(join(out,'findings.json'),stock)
   }
+  await write(join(root,'summary.json'),viewsById)
 } finally { await browser.close() }

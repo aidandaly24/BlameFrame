@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+const newsreader=readFileSync(new URL('./font/Newsreader.woff2',import.meta.url)).toString('base64')
+
 // Original, reduced HTML models of public bugs. No screenshots or app code vendored.
 // Inputs describe the supported test domain. They are shared by both methods.
 export const cases = {
@@ -17,10 +20,11 @@ button{cursor:pointer;font:inherit}small{display:block;letter-spacing:1.5px;font
 function home(fixed, money) {
   const shown = money.replace('-', '−')
   return `<style>
+  @font-face{font-family:Newsreader;font-weight:200 800;src:url(data:font/woff2;base64,${newsreader}) format('woff2')}
   body{background:#f7f2e8;color:#253932}
   main{background:inherit;padding:16px;max-width:680px}
   section{display:flex;align-items:center;gap:24px}
-  p{font: bold ${shown.length>=9 ? 48 : 60}px/1.05 'Liberation Serif',serif;letter-spacing:-.025em;margin:10px 0;color:#973e2b}
+  p{font: 600 ${shown.length>=9 ? 48 : 60}px/1 Newsreader,serif;letter-spacing:-.025em;margin:10px 0;color:#973e2b}
   aside{width:112px;flex:none;padding:7px 15px}
   i{display:block;height:101px;border-radius:4px 9px 9px 4px;background:repeating-linear-gradient(#fff6dc 0 10px,#bdc5b5 10px 11px);border:2px solid;border-left:10px double;box-shadow:5px 4px #f2b438;transform:rotate(8deg)}
   footer{font:italic 17px Georgia,serif;margin-top:18px;border-top:1px solid #c6bba6;padding:16px 0}
@@ -71,5 +75,5 @@ export default async function render(page,{url,value}) {
     document.body.replaceChildren(document.querySelector('template').content.cloneNode(true))
   } })
   await page.locator('#open').click()
-  await page.evaluate(()=>document.fonts.ready.then(()=>true))
+  await page.evaluate(async()=>{ document.body.offsetWidth; await document.fonts.ready })
 }
