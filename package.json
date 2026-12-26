@@ -6,14 +6,16 @@
     "node": ">=24.12.0"
   },
   "scripts": {
-    "test": "node history.test.mjs",
-    "demo": "node demo.mjs",
+    "test": "npm run rebreak:test",
+    "demo": "node rebreak/demo.mjs --live",
     "test:browser": "node browser.test.mjs",
     "test:live": "node scripts/live.mjs",
     "build": "sh scripts/build.sh",
     "snapshot": "node browser.test.mjs --snapshot",
     "rebreak:demo": "node rebreak/demo.mjs",
-    "rebreak:test": "node --test rebreak/*.test.mjs"
+    "rebreak:test": "node --test --test-concurrency=2 rebreak/*.test.mjs",
+    "legacy:test": "node history.test.mjs",
+    "legacy:demo": "node demo.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",

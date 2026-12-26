@@ -19,20 +19,18 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: npm run rebreak:demo
+      - run: npm run demo
       - run: node rebreak/check-report.mjs
       - run: sudo apt-get install -y --no-install-recommends ffmpeg
       - run: node rebreak/film.mjs
-      - run: |
-          for t in 1 4 6 8 11; do ffmpeg -loglevel error -ss "$t" -i out/rebreak/rebreak.mp4 -frames:v 1 -q:v 4 "out/rebreak/shot$t.jpg"; done
-      - run: node --test rebreak/smoke.test.mjs
+      - run: npm test
         if: always()
       - name: Collect demo evidence for review
         if: always()
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync,existsSync} from 'node:fs'
-          for (const file of ['evidence.json','original.json','regression.spec.ts','error.json','shot1.jpg','shot4.jpg','shot6.jpg','shot8.jpg','shot11.jpg','rebreak.gif','rebreak.mp4']) {
+          for (const file of ['evidence.json','original.json','regression.spec.ts','error.json','session.ts','before-target.png','after-target.png','preview.png','mobile.png','report.html','before.png','after.png','rebreak.gif','rebreak.mp4']) {
             const path='out/rebreak/'+file
             if (!existsSync(path)) continue
             const data=readFileSync(path).toString('base64')

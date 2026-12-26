@@ -1,4 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process'
+import { createRequire } from 'node:module'
 import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
@@ -15,7 +16,8 @@ const hash = data => createHash('sha256').update(data).digest('hex')
 // Import the unchanged spec after installing observers in its test suite. No
 // source rewriting, extra HTTP probes against the target, or app instrumentation.
 const observer = `
-import { test } from ${json(import.meta.resolve("@playwright/test"))}
+import { createRequire } from 'node:module'
+const { test } = createRequire(specURL)('@playwright/test')
 let visited, errors
 test.beforeEach(async ({ context, page }) => {
   visited = false
@@ -140,9 +142,11 @@ async function invoke(dir, spec, baseURL, grep, timeout, retain) {
     use: { browserName: 'chromium', baseURL, screenshot: retain ? 'only-on-failure' : 'off' }
   }
   writeFileSync(config, 'module.exports = ' + json(settings) + '\nmodule.exports.grep = ' + grep.toString())
-  writeFileSync(join(dir, 'observe.mjs'), 'const targetOrigin = ' + json(new URL(baseURL).origin) + '\n' + observer)
+  writeFileSync(join(dir, 'observe.mjs'), 'const specURL = ' + json(pathToFileURL(spec).href) + '\nconst targetOrigin = ' + json(new URL(baseURL).origin) + '\n' + observer)
   writeFileSync(join(dir, 'probe.spec.mjs'), "import './observe.mjs'\nimport " + json(pathToFileURL(spec).href))
-  const cli = fileURLToPath(import.meta.resolve('@playwright/test/cli'))
+  // Use the target project's installation for the runner, observer and test.
+  // A second Playwright singleton cannot register its hooks on this suite.
+  const cli = createRequire(pathToFileURL(spec)).resolve('@playwright/test/cli')
   const proc = launch(process.execPath, [cli, 'test', '--config', config])
   let timer
   try {

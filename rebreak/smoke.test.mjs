@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { strict as assert } from 'node:assert'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { mkdtemp, readFile, mkdir, writeFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, mkdir, writeFile, cp, rm } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { chromium } from 'playwright'
 import render from '../numbers/cases.mjs'
@@ -31,6 +31,12 @@ async function workspace(t) {
 }
 async function generate(t,html,check,target,expected) {
   const out=await workspace(t)
+  if(check==='value') {
+    // Model a second project's independent Playwright install.
+    for (const dep of ['playwright-core','playwright','@playwright/test']) {
+      await cp(resolve('node_modules',dep),join(out,'node_modules',dep),{recursive:true})
+    }
+  }
   const urls=['--before',await serve(t,html[0]),'--after',await serve(t,html[1])]
   const args=[cli,'make',join(out,'session.ts'),...urls,'--out',out,'--check',check,'--target',target,'--expect',expected,'--repeat','1','--width','347']
   try {

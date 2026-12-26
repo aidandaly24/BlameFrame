@@ -4,3 +4,8 @@ out/
 .blood-cache/
 *.wasm
 .DS_Store
+playwright-report/
+test-results/
+.playwright-cli/
+.playwright-mcp/
+.rebreak/

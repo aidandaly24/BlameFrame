@@ -104,7 +104,7 @@ export function renderReport(data) {
 </header>
 <main>
   <h1>${name}</h1>
-  <p class="summary">${summary(verdict, original)}</p>
+  <p class="summary">${summary(verdict, original)}${data.inferred ? ' The expected result comes from the second build. Check it against the bug report.' : ''}</p>
   <div class="proof">
     ${comparison('before', before, expected)}
     ${comparison('after', after, expected)}

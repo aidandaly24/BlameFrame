@@ -17,7 +17,7 @@ export async function prove(options) {
   const original = weak ? await compare(weak) : null
   if(original) await writeFile(join(out,'original.json'),json(original))
   const source=await readFile(options.flow,'utf8')
-  const { images, spec, changes, actions, attempts, kept, complete, inferred }=await reduce({...options,source})
+  const { images, crops, spec, changes, actions, attempts, kept, complete, inferred }=await reduce({...options,source})
   const file=join(out,'regression.spec.ts')
   await writeFile(file,spec,{flag:'wx'})
   const result=await compare(file)
@@ -43,6 +43,7 @@ export async function prove(options) {
     writeFile(join(out,'proof.json'),json(proof)),
     writeFile(join(out,'evidence.json'),json(evidence)),
     writeFile(join(out,'report.html'),renderReport(proof)),
+    ...['before','after'].map(side=>writeFile(join(out,side+'-target.png'),crops[side])),
     ...['before','after'].map(side=>writeFile(join(out,side+'.png'),Buffer.from(images[side].split(',')[1],'base64')))
   ])
   return evidence

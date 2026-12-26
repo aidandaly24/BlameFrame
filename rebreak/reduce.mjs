@@ -68,8 +68,10 @@ async function run(browser, baseURL, actions, target, options, screenshot) {
     await page.waitForTimeout(options.settle)
     const second=await observe(page,target,options.check)
     if(unhealthy || JSON.stringify(first)!==JSON.stringify(second)) throw Error('Page failed or text was unstable')
+    if(screenshot) await locate(page,target).scrollIntoViewIfNeeded()
     const image=screenshot ? 'data:image/png;base64,'+(await page.screenshot({animations:'disabled'})).toString('base64') : undefined
-    return {route:new URL(page.url()).pathname,fields:new Map(second),image}
+    const crop=screenshot ? await locate(page,target).screenshot({animations:'disabled'}) : undefined
+    return {route:new URL(page.url()).pathname,fields:new Map(second),image,crop}
   } finally { await context.close() }
 }
 
@@ -128,7 +130,7 @@ export async function reduce({
     const b=await run(browser,before,steps,checkpoint,options,capture)
     const a=await run(browser,after,steps,checkpoint,options,capture)
     const changes=selectDifference(b,a,checkpoint,expected)
-    return {changes,images:{before:b.image,after:a.image}}
+    return {changes,images:{before:b.image,after:a.image},crops:{before:b.crop,after:a.crop}}
   }
   try {
     const {changes}=await pair(actions)
