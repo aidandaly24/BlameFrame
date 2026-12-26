@@ -2,6 +2,8 @@ import { strict as assert } from 'node:assert'
 import { chromium } from 'playwright'
 import { spawnSync } from 'node:child_process'
 import { inspect, confirm } from './measure.mjs'
+import { audit } from './stock.mjs'
+import { mkdir } from 'node:fs/promises'
 import render from './cases.mjs'
 
 const browser=await chromium.launch()
@@ -22,6 +24,32 @@ try {
   assert.equal(await sample('<div style="width:70px;white-space:nowrap;overflow:hidden"><b>−$123,456.78</b></div>'),'fail')
   assert.equal(await sample('<span>−</span><b>$125</b>'),'unknown') // split DOM text is outside scope
   assert.equal(await sample('<b>Balance</b>'),'absent')
+  // Post-hoc stress case, separate from the blind six views.
+  const out='out/numbers/stress'
+  await mkdir(out,{recursive:true})
+  const html='<strong style="font:28px Arial">€120</strong><section style="position:absolute;inset:8px auto auto 8px;width:75px;height:36px;pointer-events:none;background:#fed"></section>'
+  const open=async ()=>{
+    const p=await browser.newPage({viewport:{width:390,height:800}})
+    await p.setContent(html)
+    return p
+  }
+  const stock=await audit({browser,id:'stress',states:[{width:390,locale:'en-US',value:120}],open,out})
+  const demo=await open()
+  const proof=await confirm(demo,await inspect(demo),0)
+  await demo.screenshot({path:out+'/stress.png',clip:{x:0,y:0,width:140,height:68}})
+  console.log('STRESS',JSON.stringify({stock,proof}))
+  assert.equal(proof.status,'fail')
+  await demo.context().close()
+  for(const [width,value] of [[320,-999],[390,-9999]]) {
+    await page.setViewportSize({width,height:800})
+    for(const fixed of [false,true]) {
+      await render(page,{url:'https://example.invalid/home'+(fixed?'?fixed':''),value})
+      const obs=await inspect(page)
+      console.log('TALLY',width,value,fixed,obs.rows[0].kind)
+      assert.equal(obs.rows[0].kind, fixed?undefined:'split-sign')
+      if(fixed) assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+  }
   // A neighboring defect. Date width changes the merchant column, amounts stay intact.
   await page.setViewportSize({width:1280,height:800})
   await render(page,{url:'https://example.invalid/report?fixed&variant=date',value:12345678.9})

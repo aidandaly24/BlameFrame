@@ -22,8 +22,8 @@ function home(fixed, money) {
   return `<style>
   @font-face{font-family:Newsreader;font-weight:200 800;src:url(data:font/woff2;base64,${newsreader}) format('woff2')}
   body{background:#f7f2e8;color:#253932}
-  main{background:inherit;padding:16px;max-width:680px}
-  section{display:flex;align-items:center;gap:24px}
+  main{background:inherit;padding:16px 20px;max-width:680px}
+  section{display:flex;align-items:center;justify-content:space-between;gap:24px}
   p{font: 600 ${shown.length>=9 ? 48 : 60}px/1 Newsreader,serif;letter-spacing:-.025em;margin:10px 0;color:#973e2b}
   aside{width:112px;flex:none;padding:7px 15px}
   i{display:block;height:101px;border-radius:4px 9px 9px 4px;background:repeating-linear-gradient(#fff6dc 0 10px,#bdc5b5 10px 11px);border:2px solid;border-left:10px double;box-shadow:5px 4px #f2b438;transform:rotate(8deg)}

@@ -1,3 +1,4 @@
+import { inspect } from './measure.mjs'
 import { scan } from './scan.mjs'
 import { spawnSync } from 'node:child_process'
 import { strict as assert } from 'node:assert'
@@ -67,6 +68,9 @@ try {
       const red=attempt(url), green=attempt(moneyURL(name,true))
       console.log('REPLAY',id,item.test,red.status,green.status,red.stdout.match(/UNREADABLE: [^']+/)?.[0]?.slice(0,120))
       if (!red.stdout.includes('UNREADABLE:') || green.status!==0) console.log(red.stdout,green.stdout)
+      assert.equal(red.status,1)
+      assert.ok(red.stdout.includes('UNREADABLE: '+item.target.kind))
+      assert.equal(green.status,0)
       viewsById[id].replay={red:red.status,green:green.status,observed:red.stdout.includes('UNREADABLE:')}
       await writeFile(join(dir,item.test+'.log'),red.stdout+'\n'+green.stdout)
     }
@@ -84,13 +88,20 @@ try {
     const expected={store:'covered',home:'split-sign',report:'clipped'}[name]
     assert.ok(probe.results.some(item=>item.kind===expected),id)
     assert.deepEqual(replay,{red:1,green:0,observed:true})
-    const {state,text}=probe.results[0]
+    const {state,text,neighbor}=probe.results[0]
     const page=await browser.newPage({viewport:{width:state.width,height:800},locale:state.locale})
     await render(page,{...state,url:moneyURL(name,false)})
     const visible=await page.getByText(text,{exact:true}).first().isVisible()
     console.log('VISIBLE',id,text,visible)
     viewsById[id].visible=visible
     assert.ok(visible)
+    if(neighbor) {
+      await page.setViewportSize({width:neighbor.width,height:800})
+      await render(page,{...neighbor,url:moneyURL(name,false)})
+      const {rows}=await inspect(page)
+      assert.ok(rows.length && rows.every(row=>!row.kind && !row.unknown))
+      console.log('NEIGHBOR',id,JSON.stringify(neighbor),rows[0].text)
+    }
     await page.context().close()
   }
 

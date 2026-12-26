@@ -23,13 +23,14 @@ jobs:
         if: always()
       - run: node numbers/captures.mjs
         if: always()
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund gifenc@1.0.3 && node numbers/loop.mjs
       - name: Export reduced example captures for branch review
         if: always()
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, readdirSync } from 'node:fs'
           const root='out/numbers/'
-          for (const file of ['summary.json', ...readdirSync(root+'captures').map(n=>'captures/'+n), ...['N7','W9','L2'].flatMap(id=>['evidence.json','failure-1.test.mjs','failure-1.png'].map(n=>id+'/probe/'+n))]) {
+          for (const file of ['summary.json', ...readdirSync(root+'captures').map(n=>'captures/'+n), 'W9/probe/failure-2.png','W9/probe/failure-2.test.mjs','stress/stress.png', ...['N7','W9','L2'].flatMap(id=>['evidence.json','failure-1.test.mjs','failure-1.png'].map(n=>id+'/probe/'+n))]) {
             const data=readFileSync(root+file).toString('base64')
             for(let i=0;i<data.length;i+=4000) console.log('B64',file,data.slice(i,i+4000))
           }

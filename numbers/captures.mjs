@@ -23,8 +23,8 @@ try {
       const {box}=matches.find(r=>r.text===text)
       const area={
         home:[0,54,state.width,184],
-        report:[Math.round(state.width/2)+272,145,176,116],
-        store:[Math.round(state.width/2)-114,79,228,98]
+        report:[Math.round(state.width/2)+252,157,210,104],
+        store:[Math.round(state.width/2)-124,72,248,124]
       }[name]
       const [x,y,width,height]=area
       if(box.x<x || box.y<y || box.x+box.width>x+width || box.y+box.height>y+height) throw Error('Bad crop '+name+JSON.stringify(box))
@@ -38,7 +38,7 @@ try {
       <figure><img src="${pair[0]}"></figure><figure><img src="${pair[1]}"></figure></section>`)
     await page.close()
   }
-  const sheet=await browser.newPage({viewport:{width:1320,height:920}})
+  const sheet=await browser.newPage({viewport:{width:1320,height:900}})
   await sheet.setContent(`<!doctype html><style>
     *{box-sizing:border-box}body{margin:0;background:#131518;color:#fafaf5;font:20px Arial;padding:40px 54px}
     h1{font-size:57px;letter-spacing:-2.2px;font-weight:600;margin:0 auto 28px 0}
@@ -48,10 +48,10 @@ try {
     nav span:nth-child(2){color:#ffa17f}nav span:nth-child(3){color:#82e8bc}
     section{border-top:1px solid #46494c;height:222px}
     figure{height:186px;margin:0;display:flex;justify-content:center;align-items:center;overflow:hidden;background:white}
-    img{display:block;height:100%}.home figure{background:#f7f2e8}.home img{height:auto;width:100%;object-fit:cover}
+    img{display:block;height:100%}.home figure{background:#f7f2e8}.store figure{background:#f1f5f9}
     small,code{display:block;font-size:20px;color:#b9bdbc}strong{font-size:36px;line-height:1.7;letter-spacing:-.7px}
     footer{font-size:18px;margin-top:12px;color:#b9bdbc;display:flex;justify-content:space-between}
-  </style><header><h1>Same number. Different screen.</h1><span>BlameFrame</span></header>
+  </style><header><h1>All three passed isVisible()</h1><span>BlameFrame</span></header>
   <nav><span>DOM TEXT</span><span>BEFORE FIX</span><span>AFTER FIX</span></nav>
   ${rows.join('')}<footer><span>Chromium captures · Reduced examples from Tally, Expensify and stackTest</span><span>Playwright</span></footer>`)
   await sheet.screenshot({path:join(dest,'comparison.png')})
