@@ -1,5 +1,5 @@
 {
-  "name": "blameframe",
+  "name": "rebreak",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,10 +11,17 @@
     "test:browser": "node browser.test.mjs",
     "test:live": "node scripts/live.mjs",
     "build": "sh scripts/build.sh",
-    "snapshot": "node browser.test.mjs --snapshot"
+    "snapshot": "node browser.test.mjs --snapshot",
+    "rebreak:demo": "node rebreak/demo.mjs",
+    "rebreak:test": "node --test rebreak/*.test.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",
-    "pngjs": "7.0.0"
+    "pngjs": "7.0.0",
+    "@playwright/test": "1.66.1",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "rebreak": "rebreak/cli.mjs"
   }
 }

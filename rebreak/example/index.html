@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object Supply · Bag</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#161614;font:15px/1.2 Arial,sans-serif}
+main{width:min(100%,480px);margin:auto;padding:20px 24px}
+header,section,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1.5px solid #20211e}
+header b{font-size:23px;font-weight:800;letter-spacing:-1.15px;display:flex;align-items:center;gap:9px}
+.logo{display:flex;gap:2px;transform:skewX(-16deg);padding-left:3px}
+.logo i{width:6px;height:21px;background:#2040fb}
+section{gap:18px;padding:16px 0;border-bottom:1px solid #d7d6d0}
+svg{width:101px;height:102px;border-radius:5px}
+.details{flex:1}
+h1{font-size:19px;letter-spacing:-.5px;margin:0}
+p{color:#5c5c54;margin:4px 0 10px}
+button,input{color:inherit;background:transparent;font:inherit}
+button{cursor:pointer;border:0;text-decoration:underline;text-underline-offset:3px;padding:0;font-size:14px}
+button:hover{color:#2241cf}
+footer{margin:19px 0 14px;font-size:18px;font-weight:600}
+strong{font-size:32px;letter-spacing:-1.3px;font-variant-numeric:tabular-nums}
+nav{padding-top:13px;border-top:1px solid #d7d6d0;color:#55554f}
+dialog{width:min(360px,90vw);padding:24px;background:#fffefa;border:1px solid;border-radius:6px}
+dialog::backdrop{background:#20202055}
+input{width:100%;padding:8px;margin:10px 0 20px}
+[hidden]{display:none}small{font-size:14px}#empty{padding:50px 0}
+@media(max-width:400px){main{padding:16px}section{gap:10px}svg{width:75px}h1{font-size:16px}nav{gap:8px}}
+</style>
+<main>
+  <header><b><span class="logo"><i></i><i></i><i></i></span>Object Supply</b><small id="count">Bag (1)</small></header>
+  <section id="item">
+    <svg viewBox="0 0 120 120" aria-label="Cobalt table lamp" role="img">
+      <defs>
+        <linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#d7d3c9"/><stop offset=".8" stop-color="#eee9df"/></linearGradient>
+        <linearGradient id="blue"><stop stop-color="#111984"/><stop offset=".3" stop-color="#324fff"/><stop offset=".7" stop-color="#1934eb"/><stop offset="1" stop-color="#101676"/></linearGradient>
+        <radialGradient id="dome" cx=".33" cy=".25" r=".7"><stop stop-color="#6177ff"/><stop offset=".3" stop-color="#334bff"/><stop offset=".8" stop-color="#1225cc"/><stop offset="1" stop-color="#121284"/></radialGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect width="120" height="120" fill="url(#paper)"/>
+      <ellipse cx="69" cy="100" rx="41" ry="6" opacity=".3" filter="url(#blur)"/>
+      <path fill="url(#blue)" d="M53 55h14l2 28q0 6 16 10v5q-25 7-50 0v-5q16-4 16-10Z"/>
+      <ellipse fill="#3752f4" cx="60" cy="93" rx="25" ry="4"/>
+      <path fill="url(#blue)" d="M53 51h14l2 40q-9 4-18 0Z"/>
+      <ellipse fill="#e0a54e" cx="60" cy="58" rx="42" ry="6"/>
+      <path fill="url(#dome)" d="M17 58C21 1 99 1 103 58Q60 66 17 58"/>
+      <path d="M77 62v17" stroke="#676969" stroke-width=".9"/><circle cx="77" cy="80" r="2" fill="#25262d"/>
+    </svg>
+    <div class="details"><div class="row"><h1>Dome lamp</h1><b>$48.00</b></div><p>Cobalt blue · Qty 1</p><button id="remove">Remove</button></div>
+  </section>
+  <section id="empty" hidden>Lamp removed <button id="undo">Undo</button></section>
+  <footer>Order total <strong data-testid="total">$48.00</strong></footer>
+  <nav><button id="shipping">Shipping</button><button id="gift">Gift note</button><button id="returns">Returns</button></nav>
+  <dialog id="panel"><form method="dialog"><h2></h2><p></p><input aria-label="Gift message" placeholder="For someone special"><button>Done</button></form></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function inventory(present) {
+  $('item').hidden=!present
+  $('empty').hidden=present
+  $('count').textContent=present?'Bag (1)':'Bag (0)'
+}
+const total=document.querySelector('[data-testid="total"]')
+$('remove').onclick=()=>{ inventory(false); total.textContent='$0.00' }
+$('undo').onclick=()=>{ inventory(true) }
+for (const [key,info] of Object.entries({shipping:'Standard shipping is free.',gift:'Include a handwritten note.',returns:'Return within 30 days.'})) {
+  $(key).onclick=()=>{
+    const panel=$('panel')
+    panel.querySelector('h2').textContent=$(key).textContent
+    panel.querySelector('p').textContent=info
+    panel.querySelector('input').hidden=key!=='gift'
+    panel.showModal()
+  }
+}
+</script>
+</html>
