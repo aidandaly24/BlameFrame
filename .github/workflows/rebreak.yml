@@ -1,0 +1,41 @@
+name: Rebreak
+on:
+  push:
+    branches: [build/rebreak]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Check the checkout fixture and CLI version
+        run: |
+          npm view @playwright/cli version
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright'
+          import {readFileSync} from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          const browser=await chromium.launch()
+          for(const ref of ['HEAD^','HEAD']) {
+            const page=await browser.newPage({viewport:{width:480,height:330}})
+            await page.setContent(execFileSync('git',['show',ref+':rebreak/example/index.html'],{encoding:'utf8'}))
+            await page.getByText('Remove').click()
+            await page.getByText('Undo').click()
+            console.log('CART',ref,await page.getByTestId('total').innerText())
+            const image=await page.screenshot()
+            console.log('B64',ref+'.png',image.toString('base64'))
+          }
+          console.log('B64 lock',readFileSync('package-lock.json').toString('base64'))
+          await browser.close()
+          NODE

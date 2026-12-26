@@ -64,7 +64,7 @@ function inventory(present) {
 }
 const total=document.querySelector('[data-testid="total"]')
 $('remove').onclick=()=>{ inventory(false); total.textContent='$0.00' }
-$('undo').onclick=()=>{ inventory(true) }
+$('undo').onclick=()=>{ inventory(true); total.textContent='$48.00' }
 for (const [key,info] of Object.entries({shipping:'Standard shipping is free.',gift:'Include a handwritten note.',returns:'Return within 30 days.'})) {
   $(key).onclick=()=>{
     const panel=$('panel')
