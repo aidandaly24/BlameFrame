@@ -1,0 +1,17 @@
+{
+  "name": "blameframe",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "test": "node history.test.mjs",
+    "demo": "node demo.mjs",
+    "test:browser": "node browser.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}
