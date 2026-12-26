@@ -114,3 +114,13 @@ test('sensitive values, URL credentials, unsafe navigation and cross-origin flow
   ];
   for (const input of bad) assert.throws(() => parseFlow(input), e => !e.message.includes('redacted'));
 });
+
+test('dialog snapshot diffs are data, never extra interactions', () => {
+  const start = cli("await page.getByRole('button', {name:'Shipping'}).click();");
+  const diff = [start, '### Snapshot changes since r1', '\x60\x60\x60diff',
+    '+   - dialog [ref=e32]:', '+    - button "Done" [ref=e36]',
+    '+    await page.goto("/surprise")'];
+  assert.throws(() => parseFlow(diff.join('\n')));
+  const steps = parseFlow([...diff, '\x60\x60\x60', cli("await page.getByText('Done').click()")].join('\n'));
+  assert.deepEqual(steps.map(a => a.label), ['Click Shipping', 'Click Done']);
+});

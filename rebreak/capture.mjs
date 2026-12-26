@@ -24,6 +24,13 @@ function snippets(source) {
       while (i < lines.length && !end.test(lines[i])) i++;
       requireShape(i < lines.length && i > start, invalid);
       blocks.push(lines.slice(start, i).join('\n'));
+    } else if (/^### Snapshot(?: changes since)?(?: r\d+)?\s*$/.test(lines[i])
+      && /^\x60{3}(?:diff|yaml)\s*$/.test(lines[i + 1] ?? '')) {
+      // A click can add an accessibility-tree diff after the generated code.
+      // Treat the entire fenced region as opaque, including page-controlled text.
+      i += 2;
+      while (i < lines.length && !end.test(lines[i])) i++;
+      requireShape(i < lines.length, invalid);
     } else {
       requireShape(!/^(?:### (?:Error|Ran Playwright)|\s*(?:\x60{3}|await\b|test\s*\())/i.test(lines[i]), invalid);
     }
