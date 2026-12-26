@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, mkdirSync, copyFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -78,22 +78,16 @@ try {
   await page.getByRole('button', {name:/Undo r4/}).click()
   assert.equal(await page.locator('#message').textContent(), 'Fare · Visible')
   await page.getByRole('button', {name:'Latest build',exact:true}).click()
-  // Capture only the built-in synthetic fixture for visual review of this branch.
-  if (process.env.GITHUB_ACTIONS) {
+  if (process.argv.includes('--snapshot')) {
+    const folder = new URL('./examples/', import.meta.url)
+    mkdirSync(folder, {recursive:true})
     await page.getByRole('button', {name:/Undo r4/}).click()
     await page.setViewportSize({width:1152,height:875})
     await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur() })
-    const height = Math.ceil((await page.locator('#strip').boundingBox()).y + (await page.locator('#strip').boundingBox()).height + 22)
-    const shot = await page.screenshot({type:'png', clip:{x:0,y:0,width:1152,height}})
-    const png = shot.toString('base64')
-    console.log('::group::Rendered ticket preview')
-    for (const line of png.match(/.{1,4096}/g)) console.log('PREVIEW_PNG ' + line)
-    console.log('::endgroup::')
-    const { readFileSync } = await import('node:fs')
-    const encoded = readFileSync(join(out,'index.html')).toString('base64')
-    console.log('::group::Offline example for fixture review')
-    for (const line of encoded.match(/.{1,4096}/g)) console.log('EXAMPLE_HTML ' + line)
-    console.log('::endgroup::')
+    const strip = await page.locator('#strip').boundingBox()
+    const height = Math.ceil(strip.y + strip.height + 22)
+    await page.screenshot({path:join('examples','preview.png'), clip:{x:0,y:0,width:1152,height}})
+    copyFileSync(join(out,'index.html'), new URL('BlameFrame.html', folder))
   }
   await page.getByRole('button', { name: /First failure/ }).click()
   assert.match(await page.locator('#revision').innerText(), /r2/)
@@ -129,6 +123,13 @@ try {
   await page.getByRole('button', { name: 'Fare', exact: true }).click()
   assert.match(await page.locator('#events').innerText(), /After r3 through r5/)
   assert.equal(await page.locator('#proof pre').count(), 0)
+  // Verify that the prebuilt download also opens without access to the network.
+  await page.goto(new URL('./examples/BlameFrame.html', import.meta.url).href)
+  await page.getByRole('button', { name: 'Fare', exact: true }).click()
+  await page.getByRole('button', { name: /Undo r5/ }).click()
+  assert.equal(await page.locator('#message').textContent(), 'Fare · Hidden')
+  await page.getByRole('button', { name: /Undo r4/ }).click()
+  assert.equal(await page.locator('#message').textContent(), 'Fare · Visible')
   assert.deepEqual(errors, [])
   console.log('Browser fixture, controls, replay and offline viewer passed.')
 } finally {

@@ -9,7 +9,8 @@
     "test": "node history.test.mjs",
     "demo": "node demo.mjs",
     "test:browser": "node browser.test.mjs",
-    "build": "sh scripts/build.sh"
+    "build": "sh scripts/build.sh",
+    "snapshot": "node browser.test.mjs --snapshot"
   },
   "devDependencies": {
     "playwright": "1.66.1",
