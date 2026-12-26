@@ -39,6 +39,8 @@ function measure(selector) {
       const item={info,el,range}
       results.push(item)
       let unsafe
+      const prev=n.previousSibling??el.previousSibling
+      if (prev && /^[−+\-]$/u.test(prev.textContent.trim())) unsafe='Possible sign in a separate node'
       for(let a=el;a;a=a.parentElement) {
         const c=getComputedStyle(a)
         if (c.writingMode!=='horizontal-tb'||c.transform!=='none'||c.opacity!=='1'||c.clipPath!=='none'||c.maskImage!=='none'||c.filter!=='none')
@@ -161,14 +163,18 @@ export async function confirm(page, observation, index) {
   } finally { stable=await change(false,false,true)&&stable }
   if (!stable) return unknown('Text or geometry changed during the probe')
   const end=await shot()
-  if (!a.equals(end)) return unknown('Unstable crop: '+a.reduce((n,v,i)=>n+(v!==end[i]),0)+' changed channels')
+  // Use the same change definition for stability and for ink. On layer
+  // promotion Chromium may round edge pixels differently after restoration.
   const delta=(a,b,i)=>Math.max(...[0,1,2].map(k=>Math.abs(a[i+k]-b[i+k])))>=24
+  let maxDrift=0
+  for(let i=0;i<a.length;i++) maxDrift=Math.max(maxDrift,Math.abs(a[i]-end[i]))
+  if (maxDrift>=24) return unknown('Unstable crop, max channel change '+maxDrift)
   const counts=row.chars.map(ch=>{
     let seen=0, reference=0, lost=0
     for(let y=Math.round(ch.y);y<Math.round(ch.y+ch.height);y++)
       for(let x=Math.round(ch.x);x<Math.round(ch.x+ch.width);x++) {
         const i=4*((y-clip.y)*clip.width+x-clip.x)
-        const on=delta(a,b,i)
+        const on=delta(a,b,i)||delta(end,b,i)
         if(on) seen++
         if(c && delta(c,d,i)) { reference++; if(!on) lost++ }
       }
@@ -178,10 +184,10 @@ export async function confirm(page, observation, index) {
     const sign=counts.find(v=>/[-+−]/.test(v.char))
     if(sign.seen<3 || !counts.some(v=>/\p{Nd}/u.test(v.char)&&v.seen>=3))
       return unknown('Sign or number could not be verified in paint')
-    return {status:'fail',counts}
+    return {status:'fail',maxDrift,counts}
   }
   const lost=counts.filter(v=>v.lost>=4 && v.lost>=v.reference*.2)
-  if (lost.length) return {status:'fail',counts}
+  if (lost.length) return {status:'fail',maxDrift,counts}
   if(row.kind==='covered' && row.obstructions===1 && counts.every(v=>v.seen>=3 && !v.lost))
     return {status:'clear',reason:'Hit test changed no measured ink',counts}
   return {...unknown('No decisive restoration of glyph pixels'),counts}

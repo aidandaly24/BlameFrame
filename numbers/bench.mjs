@@ -1,5 +1,4 @@
 import { scan } from './scan.mjs'
-import { inspect, confirm, crop } from './measure.mjs'
 import { spawnSync } from 'node:child_process'
 import { strict as assert } from 'node:assert'
 import { resolve } from 'node:path'
@@ -73,5 +72,27 @@ try {
     }
     await write(join(out,'findings.json'),stock)
   }
+  await write(join(root,'summary.json'),viewsById)
+  for(const [id,{name,fixed,stock,probe,replay}] of Object.entries(viewsById)) {
+    assert.equal(stock.completed,24)
+    assert.equal(stock.errors,0)
+    assert.equal(probe.n,24)
+    if (fixed) {
+      assert.equal(probe.status,'clear',id)
+      continue
+    }
+    const expected={store:'covered',home:'split-sign',report:'clipped'}[name]
+    assert.ok(probe.results.some(item=>item.kind===expected),id)
+    assert.deepEqual(replay,{red:1,green:0,observed:true})
+    const {state,text}=probe.results[0]
+    const page=await browser.newPage({viewport:{width:state.width,height:800},locale:state.locale})
+    await render(page,{...state,url:moneyURL(name,false)})
+    const visible=await page.getByText(text,{exact:true}).first().isVisible()
+    console.log('VISIBLE',id,text,visible)
+    viewsById[id].visible=visible
+    assert.ok(visible)
+    await page.context().close()
+  }
+
   await write(join(root,'summary.json'),viewsById)
 } finally { await browser.close() }

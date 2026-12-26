@@ -19,6 +19,21 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node numbers/bench.mjs
+      - run: node numbers/check.mjs
+        if: always()
+      - run: node numbers/captures.mjs
+        if: always()
+      - name: Export reduced example captures for branch review
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, readdirSync } from 'node:fs'
+          const root='out/numbers/'
+          for (const file of ['summary.json', ...readdirSync(root+'captures').map(n=>'captures/'+n), ...['N7','W9','L2'].flatMap(id=>['evidence.json','failure-1.test.mjs','failure-1.png'].map(n=>id+'/probe/'+n))]) {
+            const data=readFileSync(root+file).toString('base64')
+            for(let i=0;i<data.length;i+=4000) console.log('B64',file,data.slice(i,i+4000))
+          }
+          NODE
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
