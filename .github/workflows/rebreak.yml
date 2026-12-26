@@ -19,27 +19,5 @@ jobs:
           package-manager-cache: false
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: node --test rebreak/capture.test.mjs
-      - name: Real URL and Git checks
-        if: always()
-        run: |
-          node --input-type=module <<'NODE'
-          import { verify, withRevisions } from './rebreak/verify.mjs'
-          import { parseFlow, perform } from './rebreak/capture.mjs'
-          import { chromium } from 'playwright'
-          import { readFileSync } from 'node:fs'
-          console.log('B64 lock',readFileSync('package-lock.json').toString('base64'))
-          await withRevisions({beforeRef:'30f5cece53ad48a29c642e7fbe6264a12e8f59c5',afterRef:'d2e30f6ab7c1a929cda7160d76c3c5eb8e3225fa',start:'node rebreak/example/server.mjs'}, async pair=>{
-            const browser=await chromium.launch()
-            for (let [side,baseURL] of Object.entries(pair)) {
-              const page=await browser.newPage({viewport:{width:480,height:330},baseURL})
-              for (const action of parseFlow(readFileSync('rebreak/example/session.ts','utf8'))) await perform(page,action)
-              console.log('TOTAL',side,await page.getByTestId('total').innerText())
-              console.log('B64',side,(await page.screenshot()).toString('base64'))
-            }
-            await browser.close()
-            const r=await verify({...pair,spec:'rebreak/example/visibility.spec.ts',repeat:1})
-            console.log('CHECK',JSON.stringify(r))
-            if(r.verdict!=='missed') throw Error('Expected weak test to pass twice')
-          })
-          NODE
+      - run: node -e 'console.log("B64 lock",require("fs").readFileSync("package-lock.json").toString("base64"))'
+      - run: npm run rebreak:test
