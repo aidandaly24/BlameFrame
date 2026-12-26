@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141517">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'">
+<meta name="description" content="Click a missing fare, trace six Git commits and see which patch brings it back.">
+<meta property="og:title" content="BlameFrame · Git blame for screenshots">
+<meta property="og:description" content="Which commit hid the €68 fare? Undo two changes to an example checkout and see for yourself.">
+<meta property="og:image" content="https://blameframe.aidan-daly.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Cpath d='M5 21V5h16 M12 12h14v14H12z' stroke='%23defb70' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <title>BlameFrame · Git blame for screenshots</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -62,7 +68,7 @@ canvas:focus-visible{outline-offset:-3px}
 .mark[data-type=back]{border-color:#0c8858;background:#00ac680d}
 .mark[data-type=pin]{height:20px;width:20px;margin:-10px;box-shadow:0 0 0 1.5px #121212aa,inset 0 0 0 1.5px #121212aa;border:2px solid white;border-radius:50%}
 .mark[data-type=pin]:after{content:'';position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 0 0 1px #111}
-#pointer{width:27px;height:30px;position:absolute;left:80%;top:84%;color:#161717;stroke:white;fill:currentColor;filter:drop-shadow(0 2px 2px #0005);transform:rotate(-7deg);stroke-width:1.8px;pointer-events:none;transition:top .55s,left .55s}
+#pointer{z-index:2;width:27px;height:30px;position:absolute;left:80%;top:84%;color:#161717;stroke:white;fill:currentColor;filter:drop-shadow(0 2px 2px #0005);transform:rotate(-7deg);stroke-width:1.8px;pointer-events:none;transition:top .55s,left .55s}
 .playing .mark{animation:beat 1.4s ease-out infinite}
 @keyframes beat{0%{box-shadow:0 0 0 0 #fa64236b}100%{box-shadow:0 0 0 9px #fa642300}}
 .readout{border:1px solid #35373b;background:#1c1d20;border-radius:12px;padding:19px 21px;margin:21px 0 29px;min-height:95px;gap:18px}
@@ -118,7 +124,7 @@ pre{border:1px solid var(--rule);background:#121316;border-radius:8px;padding:15
 #details small{display:block;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
 #message{max-width:92%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .swatch{width:13px;height:13px;border-radius:4px;display:inline-block;border:1px solid #777;vertical-align:middle;margin:0 5px}
-[data-mode=local] .shot{border-radius:6px}
+[data-mode=local] .shot{border-radius:6px;width:fit-content;max-width:100%;margin:auto}
 [data-mode=local] canvas{object-fit:contain;max-height:55vh;width:auto;max-width:100%;margin:auto}
 [data-mode=local] .work{align-items:center}
 @media(min-width:1550px){.intro{margin-top:56px;margin-bottom:34px}#strip{margin-top:25px}.readout{margin-bottom:36px}}
@@ -146,7 +152,7 @@ h1{font-size:clamp(23px,5.4vw,30px);max-width:calc(100% - 66px);letter-spacing:-
 #foot{margin-top:12px;font-size:12px;align-items:flex-start;flex-direction:column;gap:12px}
 #pointer{width:19px;height:23px}
 }
-@media(max-width:390px){.tools{gap:4px}.tools #restore{font-size:11px}#acts .btn,#acts .link{padding:6px}#picks .pick{font-size:11px}#picks:not(:empty){border:none;padding:0}#picks .pick:first-child{display:none}}
+@media(max-width:390px){.tools{gap:4px}.tools #restore{font-size:11px}#acts .btn,#acts .link{padding:6px}#picks .pick{font-size:11px}#picks:not(:empty){border:none;padding:0}.history .row{flex-wrap:wrap}.history .flex{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -321,8 +327,8 @@ function frame(side,i) {
     }
   }
   if(left){
-    $('pointer').hidden=!(target==='fare'&&check?.box&&mode==='start')
-    if(!$('pointer').hidden){
+    $('pointer').toggleAttribute('hidden',!(target==='fare'&&check?.box&&mode==='start'))
+    if(!$('pointer').hasAttribute('hidden')){
       $('pointer').style.left=(check.box.x+check.box.width*.8)/canvas.width*100+'%'
       $('pointer').style.top=(check.box.y+check.box.height*.78)/canvas.height*100+'%'
     }
@@ -359,7 +365,7 @@ function explain(){
     replayButtons(acts)
   } else if (mode==='step') {
     const check=frames[index].checks[target]
-    message(num(index)+' · '+frames[index].label,check?title[target]+' '+label[check.state].toLowerCase()+' in this screenshot.':'This screenshot is missing.')
+    message(num(index)+' · '+frames[index].label,pin?'Comparing the selected point to the previous capture.':check?title[target]+' '+label[check.state].toLowerCase()+' in this screenshot.':'This screenshot is missing.')
     if (index && frames[index].diff) acts.append(action('View patch',()=>showDiff(index),'link'))
     acts.append(action('Back to latest',()=>trace(target??'fare')))
   } else if (target==='schedule') {
@@ -379,8 +385,9 @@ function explain(){
 function render(){
   status=report()
   const b=status.current
-  origin=local?Math.max(0,index-1):b?.after??(status.pixel.kind==='changed'?status.pixel.boundary.after:Math.max(0,index-1))
-  if(mode==='step')origin=Math.max(0,index-1)
+  // While sampling the latest image, keep the original working screenshot clickable.
+  if(local || mode==='step') origin=Math.max(0,index-1)
+  else if(mode!=='pixel') origin=b?.after??Math.max(0,index-1)
   frame('left',origin);frame('right',index)
   explain()
   $('prev').disabled=index===0
@@ -466,7 +473,7 @@ $('play').onclick=()=>{
   const steps=[
     [()=>{trace();mode='start';render();message('The €68 price disappeared.','Was it the new button color, or a change to the layout?')},2600],
     [()=>{undo(example.control);message('Undo the color change','The button turns green. The price is still hidden.')},3000],
-    [()=>{trace();message('The price vanished one commit earlier.','BlameFrame tracked the fare through all six commits. Now reverse the layout edit.')},3000],
+    [()=>{trace();message('Commit 04 hid the fare.','The button expanded across the price one commit before the repaint. Now undo the layout edit.')},3000],
     [()=>{undo(example.replay)},3200]
   ]
   player(true)
