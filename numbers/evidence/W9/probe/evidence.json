@@ -1,0 +1,1563 @@
+{
+  "schema": 1,
+  "chromium": "161.0.8219.4",
+  "height": 800,
+  "dpr": 1,
+  "states": [
+    {
+      "state": {
+        "width": 1440,
+        "locale": "de-DE",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 1058.40625,
+            "y": 181,
+            "width": 87.59375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 1058.40625,
+            "y": 227,
+            "width": 87.59375,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 855.953125,
+            "y": 181,
+            "width": 50.046875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 855.953125,
+            "y": 227,
+            "width": 50.046875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 860.109375,
+            "y": 181,
+            "width": 45.890625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 860.109375,
+            "y": 227,
+            "width": 45.890625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 1015.953125,
+            "y": 181,
+            "width": 50.046875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 1015.953125,
+            "y": 227,
+            "width": 50.046875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "en-US",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 810,
+            "y": 181,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 810,
+            "y": 227,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 1095.953125,
+            "y": 181,
+            "width": 50.046875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "42,00 €",
+          "box": {
+            "x": 1095.953125,
+            "y": 227,
+            "width": 50.046875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 1020.109375,
+            "y": 181,
+            "width": 45.890625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 1020.109375,
+            "y": 227,
+            "width": 45.890625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 1050,
+            "y": 181,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 1050,
+            "y": 227,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "de-DE",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 818.40625,
+            "y": 181,
+            "width": 87.59375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 818.40625,
+            "y": 227,
+            "width": 87.59375,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 1062.578125,
+            "y": 181,
+            "width": 83.421875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 1062.578125,
+            "y": 227,
+            "width": 83.421875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "de-DE",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 1050,
+            "y": 181,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 1050,
+            "y": 227,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 1100.109375,
+            "y": 181,
+            "width": 45.890625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$42.00",
+          "box": {
+            "x": 1100.109375,
+            "y": 227,
+            "width": 45.890625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "de-DE",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 970,
+            "y": 181,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 970,
+            "y": 227,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 995.09375,
+            "y": 181,
+            "width": 70.90625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 995.09375,
+            "y": 227,
+            "width": 70.90625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "de-DE",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 978.40625,
+            "y": 181,
+            "width": 87.59375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "999.999,99 €",
+          "box": {
+            "x": 978.40625,
+            "y": 227,
+            "width": 87.59375,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 999.265625,
+            "y": 181,
+            "width": 66.734375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 999.265625,
+            "y": 227,
+            "width": 66.734375,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 1075.09375,
+            "y": 181,
+            "width": 70.90625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 1075.09375,
+            "y": 227,
+            "width": 70.90625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "de-DE",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 810,
+            "y": 181,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "12.345.678,90 €",
+          "box": {
+            "x": 810,
+            "y": 227,
+            "width": 108.4375,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 12.4375,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "en-US",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 982.578125,
+            "y": 181,
+            "width": 83.421875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 982.578125,
+            "y": 227,
+            "width": 83.421875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 839.265625,
+            "y": 181,
+            "width": 66.734375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 839.265625,
+            "y": 227,
+            "width": 66.734375,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1280,
+        "locale": "en-US",
+        "value": 12345678.9
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 970,
+            "y": 181,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$12,345,678.90",
+          "box": {
+            "x": 970,
+            "y": 227,
+            "width": 104.28125,
+            "height": 17
+          },
+          "kind": "clipped",
+          "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "overflowPx": 8.28125,
+          "overflowStyle": "ellipsis"
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 835.09375,
+            "y": 181,
+            "width": 70.90625,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "9.999,00 €",
+          "box": {
+            "x": 835.09375,
+            "y": 227,
+            "width": 70.90625,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 960,
+        "locale": "en-US",
+        "value": 999999.99
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 822.578125,
+            "y": 181,
+            "width": 83.421875,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$999,999.99",
+          "box": {
+            "x": 822.578125,
+            "y": 227,
+            "width": 83.421875,
+            "height": 17
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 1079.265625,
+            "y": 181,
+            "width": 66.734375,
+            "height": 17
+          }
+        },
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+          "text": "$9,999.00",
+          "box": {
+            "x": 1079.265625,
+            "y": 227,
+            "width": 66.734375,
+            "height": 17
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 10000000
+      },
+      "seed": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 12345678.9
+      },
+      "neighbor": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 9999999
+      },
+      "trace": [
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 42
+          },
+          "result": "clear",
+          "text": "$42.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 6172860
+          },
+          "result": "clear",
+          "text": "$6,172,860.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9259269
+          },
+          "result": "clear",
+          "text": "$9,259,269.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10802474
+          },
+          "result": "candidate",
+          "text": "$10,802,474.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10030872
+          },
+          "result": "candidate",
+          "text": "$10,030,872.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9645071
+          },
+          "result": "clear",
+          "text": "$9,645,071.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9837972
+          },
+          "result": "clear",
+          "text": "$9,837,972.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9934422
+          },
+          "result": "clear",
+          "text": "$9,934,422.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9982647
+          },
+          "result": "clear",
+          "text": "$9,982,647.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10006760
+          },
+          "result": "candidate",
+          "text": "$10,006,760.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9994704
+          },
+          "result": "clear",
+          "text": "$9,994,704.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000732
+          },
+          "result": "candidate",
+          "text": "$10,000,732.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9997718
+          },
+          "result": "clear",
+          "text": "$9,997,718.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999225
+          },
+          "result": "clear",
+          "text": "$9,999,225.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999979
+          },
+          "result": "clear",
+          "text": "$9,999,979.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000356
+          },
+          "result": "candidate",
+          "text": "$10,000,356.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000168
+          },
+          "result": "candidate",
+          "text": "$10,000,168.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000074
+          },
+          "result": "candidate",
+          "text": "$10,000,074.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000027
+          },
+          "result": "candidate",
+          "text": "$10,000,027.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000003
+          },
+          "result": "candidate",
+          "text": "$10,000,003.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999991
+          },
+          "result": "clear",
+          "text": "$9,999,991.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999997
+          },
+          "result": "clear",
+          "text": "$9,999,997.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000000
+          },
+          "result": "candidate",
+          "text": "$10,000,000.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999999
+          },
+          "result": "clear",
+          "text": "$9,999,999.00"
+        }
+      ],
+      "candidates": 6,
+      "target": {
+        "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "$10,000,000.00",
+        "box": {
+          "x": 1050,
+          "y": 181,
+          "width": 104.28125,
+          "height": 17
+        },
+        "chars": [
+          {
+            "char": "$",
+            "x": 1050,
+            "y": 181,
+            "width": 8.34375,
+            "height": 17
+          },
+          {
+            "char": "1",
+            "x": 1058.328125,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1066.671875,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1079.1875,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1087.53125,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1095.875,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1108.375,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1116.71875,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1125.0625,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1137.578125,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1145.921875,
+            "y": 181,
+            "width": 8.359375,
+            "height": 17
+          }
+        ],
+        "kind": "clipped",
+        "boundary": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+        "overflowPx": 8.28125,
+        "overflowStyle": "ellipsis"
+      },
+      "proof": {
+        "status": "fail",
+        "maxDrift": 0,
+        "counts": [
+          {
+            "char": "$",
+            "seen": 75,
+            "reference": 75,
+            "lost": 0
+          },
+          {
+            "char": "1",
+            "seen": 58,
+            "reference": 58,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 70,
+            "reference": 70,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 73,
+            "reference": 73,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 67,
+            "reference": 67,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 71,
+            "reference": 71,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 71,
+            "reference": 71,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 70,
+            "reference": 70,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 17,
+            "reference": 71,
+            "lost": 55
+          },
+          {
+            "char": "0",
+            "seen": 3,
+            "reference": 67,
+            "lost": 65
+          },
+          {
+            "char": "0",
+            "seen": 0,
+            "reference": 71,
+            "lost": 71
+          }
+        ]
+      },
+      "file": "failure-1.png",
+      "test": "failure-1.test.mjs"
+    },
+    {
+      "state": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 10000000
+      },
+      "seed": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 12345678.9
+      },
+      "neighbor": {
+        "width": 1440,
+        "locale": "en-US",
+        "value": 9999999
+      },
+      "trace": [
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 42
+          },
+          "result": "clear",
+          "text": "$42.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 6172860
+          },
+          "result": "clear",
+          "text": "$6,172,860.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9259269
+          },
+          "result": "clear",
+          "text": "$9,259,269.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10802474
+          },
+          "result": "candidate",
+          "text": "$10,802,474.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10030872
+          },
+          "result": "candidate",
+          "text": "$10,030,872.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9645071
+          },
+          "result": "clear",
+          "text": "$9,645,071.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9837972
+          },
+          "result": "clear",
+          "text": "$9,837,972.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9934422
+          },
+          "result": "clear",
+          "text": "$9,934,422.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9982647
+          },
+          "result": "clear",
+          "text": "$9,982,647.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10006760
+          },
+          "result": "candidate",
+          "text": "$10,006,760.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9994704
+          },
+          "result": "clear",
+          "text": "$9,994,704.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000732
+          },
+          "result": "candidate",
+          "text": "$10,000,732.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9997718
+          },
+          "result": "clear",
+          "text": "$9,997,718.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999225
+          },
+          "result": "clear",
+          "text": "$9,999,225.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999979
+          },
+          "result": "clear",
+          "text": "$9,999,979.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000356
+          },
+          "result": "candidate",
+          "text": "$10,000,356.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000168
+          },
+          "result": "candidate",
+          "text": "$10,000,168.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000074
+          },
+          "result": "candidate",
+          "text": "$10,000,074.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000027
+          },
+          "result": "candidate",
+          "text": "$10,000,027.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000003
+          },
+          "result": "candidate",
+          "text": "$10,000,003.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999991
+          },
+          "result": "clear",
+          "text": "$9,999,991.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999997
+          },
+          "result": "clear",
+          "text": "$9,999,997.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000000
+          },
+          "result": "candidate",
+          "text": "$10,000,000.00"
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999999
+          },
+          "result": "clear",
+          "text": "$9,999,999.00"
+        }
+      ],
+      "candidates": 6,
+      "target": {
+        "target": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+        "text": "$10,000,000.00",
+        "box": {
+          "x": 1050,
+          "y": 227,
+          "width": 104.28125,
+          "height": 17
+        },
+        "chars": [
+          {
+            "char": "$",
+            "x": 1050,
+            "y": 227,
+            "width": 8.34375,
+            "height": 17
+          },
+          {
+            "char": "1",
+            "x": 1058.328125,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1066.671875,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1079.1875,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1087.53125,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1095.875,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1108.375,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1116.71875,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1125.0625,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1137.578125,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 1145.921875,
+            "y": 227,
+            "width": 8.359375,
+            "height": 17
+          }
+        ],
+        "kind": "clipped",
+        "boundary": "main:nth-of-type(1) > section:nth-of-type(2) > b:nth-of-type(1)",
+        "overflowPx": 8.28125,
+        "overflowStyle": "ellipsis"
+      },
+      "proof": {
+        "status": "fail",
+        "maxDrift": 0,
+        "counts": [
+          {
+            "char": "$",
+            "seen": 75,
+            "reference": 75,
+            "lost": 0
+          },
+          {
+            "char": "1",
+            "seen": 58,
+            "reference": 58,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 70,
+            "reference": 70,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 73,
+            "reference": 73,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 67,
+            "reference": 67,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 71,
+            "reference": 71,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 71,
+            "reference": 71,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 70,
+            "reference": 70,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 17,
+            "reference": 71,
+            "lost": 55
+          },
+          {
+            "char": "0",
+            "seen": 3,
+            "reference": 67,
+            "lost": 65
+          },
+          {
+            "char": "0",
+            "seen": 0,
+            "reference": 71,
+            "lost": 71
+          }
+        ]
+      },
+      "file": "failure-2.png",
+      "test": "failure-2.test.mjs"
+    }
+  ],
+  "unknown": [],
+  "dismissed": [],
+  "status": "fail"
+}

@@ -62,7 +62,7 @@ export async function scan(browser, options, states=matrix(options)) {
   await mkdir(out,{recursive:true})
   const evidence={schema:1,chromium:browser.version(),height:options.height??800,dpr:1,states:[],findings:[],unknown:[],dismissed:[]}
   const {unknown,findings}=evidence
-  const groups=new Map()
+  const groups=new Map(), emitted=new Map()
   const isSame=(a,b)=>a.kind===b.kind && a.target===b.target
   const read=async state=>visit(browser,options,state,(_,obs)=>obs.rows)
   for(const state of states) {
@@ -100,7 +100,7 @@ export async function scan(browser, options, states=matrix(options)) {
     try {
       const {value,locale,width}=seed
       const bound=Math.min(...states.map(s=>Math.abs(s.value)))
-      if (options.minimize!==false && Number.isFinite(value) && Math.abs(value)>bound && !options.static) {
+      if (options.minimize!==false && Number.isFinite(value) && Math.abs(value)>bound) {
         let lo=Math.ceil(bound), hi=Math.abs(value)
         const signed=x=>Math.sign(value)*x
         while (hi-lo>=1 && attempts<30) {
@@ -132,9 +132,15 @@ export async function scan(browser, options, states=matrix(options)) {
         const target=obs.rows[index], proof=await confirm(page,obs,index)
         if(proof.status!=='fail') return {proof}
         const path='failure-'+(findings.length+1)
-        const file=path+'.png', test=path+'.test.mjs'
+        const file=path+'.png'
         await writeFile(join(out,file),await crop(page,target))
-        await writeFile(join(out,test),regression(out,options,s,obs.rows,target))
+        // One test covers every occurrence of an identical amount in this state.
+        const source=regression(out,options,s,obs.rows,target)
+        const test=emitted.get(source)??path+'.test.mjs'
+        if (!emitted.has(source)) {
+          await writeFile(join(out,test),source)
+          emitted.set(source,test)
+        }
         return {target,proof,file,test}
       })
       let check=await verify(state)

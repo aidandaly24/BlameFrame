@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "chromium": "161.0.8219.4",
+  "height": 800,
+  "dpr": 1,
+  "states": [
+    {
+      "state": {
+        "width": 1200,
+        "locale": "de-DE",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "599,00 ₹",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 64.515625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "de-DE",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12,00 ₹",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "en-IN",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹12.00",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "de-DE",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12,00 ₹",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "en-IN",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹1,299.00",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 73.421875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "de-DE",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "12,00 ₹",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "en-IN",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹12.00",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹1,299.00",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 73.421875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "de-DE",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "599,00 ₹",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 64.515625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹599.00",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 60.078125,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "de-DE",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "1.299,00 ₹",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 77.859375,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 12
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹12.00",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "de-DE",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "1.299,00 ₹",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 77.859375,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "de-DE",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "48,50 ₹",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "de-DE",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "599,00 ₹",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 64.515625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "en-IN",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹48.50",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "de-DE",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "48,50 ₹",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "de-DE",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "1.299,00 ₹",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 77.859375,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "en-IN",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹599.00",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 60.078125,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "en-IN",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹48.50",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 768,
+        "locale": "en-IN",
+        "value": 1299
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹1,299.00",
+          "box": {
+            "x": 279,
+            "y": 120,
+            "width": 73.421875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 14,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "de-DE",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "48,50 ₹",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 55.625,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 360,
+        "locale": "en-IN",
+        "value": 599
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹599.00",
+          "box": {
+            "x": 75,
+            "y": 120,
+            "width": 60.078125,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 12,
+          "obstructions": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 48.5
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+          "text": "₹48.50",
+          "box": {
+            "x": 495,
+            "y": 120,
+            "width": 51.171875,
+            "height": 17
+          },
+          "kind": "covered",
+          "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+          "hits": 10,
+          "obstructions": 1
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "state": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 12
+      },
+      "seed": {
+        "width": 1200,
+        "locale": "en-IN",
+        "value": 12
+      },
+      "trace": [],
+      "candidates": 24,
+      "target": {
+        "target": "main:nth-of-type(1) > section:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "₹12.00",
+        "box": {
+          "x": 495,
+          "y": 120,
+          "width": 51.171875,
+          "height": 17
+        },
+        "chars": [
+          {
+            "char": "₹",
+            "x": 495,
+            "y": 120,
+            "width": 11.140625,
+            "height": 17
+          },
+          {
+            "char": "1",
+            "x": 506.125,
+            "y": 120,
+            "width": 8.90625,
+            "height": 17
+          },
+          {
+            "char": "2",
+            "x": 515.03125,
+            "y": 120,
+            "width": 8.90625,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 528.375,
+            "y": 120,
+            "width": 8.90625,
+            "height": 17
+          },
+          {
+            "char": "0",
+            "x": 537.265625,
+            "y": 120,
+            "width": 8.90625,
+            "height": 17
+          }
+        ],
+        "kind": "covered",
+        "obstruction": "main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)",
+        "hits": 10,
+        "obstructions": 1
+      },
+      "proof": {
+        "status": "fail",
+        "maxDrift": 1,
+        "counts": [
+          {
+            "char": "₹",
+            "seen": 63,
+            "reference": 88,
+            "lost": 25
+          },
+          {
+            "char": "1",
+            "seen": 32,
+            "reference": 65,
+            "lost": 33
+          },
+          {
+            "char": "2",
+            "seen": 38,
+            "reference": 74,
+            "lost": 36
+          },
+          {
+            "char": "0",
+            "seen": 43,
+            "reference": 85,
+            "lost": 42
+          },
+          {
+            "char": "0",
+            "seen": 46,
+            "reference": 91,
+            "lost": 45
+          }
+        ]
+      },
+      "file": "failure-1.png",
+      "test": "failure-1.test.mjs"
+    }
+  ],
+  "unknown": [],
+  "dismissed": [],
+  "status": "fail"
+}

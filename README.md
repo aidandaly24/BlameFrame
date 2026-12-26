@@ -1,5 +1,7 @@
 # BlameFrame
 
+**Branch experiment** · [Find unreadable amounts with Playwright](numbers/) · [See the blind comparison](numbers/RESULTS.md) · [One-pixel replay](numbers/evidence/captures/one-pixel.gif)
+
 [![Test Blood and Chromium](https://github.com/aidandaly24/BlameFrame/actions/workflows/test.yml/badge.svg)](https://github.com/aidandaly24/BlameFrame/actions/workflows/test.yml)
 
 **Git blame for screenshots.** Click something that used to be visible, find out when it disappeared, then check which change brings it back.

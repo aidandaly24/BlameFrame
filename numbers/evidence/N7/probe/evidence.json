@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "chromium": "161.0.8219.4",
+  "height": 800,
+  "dpr": 1,
+  "states": [
+    {
+      "state": {
+        "width": 430,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 202.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "42 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 118,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$42",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 106.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "42 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 118,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "en-US",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$9,999",
+          "box": {
+            "x": 20,
+            "y": 94,
+            "width": 191,
+            "height": 120
+          },
+          "kind": "split-sign",
+          "separationPx": 60
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "de-DE",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "42 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 118,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$42",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 106.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "en-US",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$9,999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 220.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 202.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$9,999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 191,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "de-DE",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 232,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "en-US",
+        "value": 42
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$42",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 106.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "de-DE",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 232,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "de-DE",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 183,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "de-DE",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 202.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "en-US",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 171.5,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "de-DE",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 183,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "de-DE",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−9.999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 232,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$9,999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 191,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "en-US",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$999",
+          "box": {
+            "x": 20,
+            "y": 94,
+            "width": 142,
+            "height": 120
+          },
+          "kind": "split-sign",
+          "separationPx": 60
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 390,
+        "locale": "en-US",
+        "value": -9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$9,999",
+          "box": {
+            "x": 20,
+            "y": 94,
+            "width": 191,
+            "height": 120
+          },
+          "kind": "split-sign",
+          "separationPx": 60
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "de-DE",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−999 €",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 183,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 320,
+        "locale": "en-US",
+        "value": 9999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "$9,999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 191,
+            "height": 60
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "width": 430,
+        "locale": "en-US",
+        "value": -999
+      },
+      "rows": [
+        {
+          "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+          "text": "−$999",
+          "box": {
+            "x": 20,
+            "y": 105.5,
+            "width": 171.5,
+            "height": 60
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "state": {
+        "width": 347,
+        "locale": "en-US",
+        "value": -100
+      },
+      "seed": {
+        "width": 320,
+        "locale": "en-US",
+        "value": -999
+      },
+      "neighbor": {
+        "width": 348,
+        "locale": "en-US",
+        "value": -100
+      },
+      "trace": [
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -42
+          },
+          "result": "clear",
+          "text": "−$42"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -521
+          },
+          "result": "candidate",
+          "text": "−$521"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -282
+          },
+          "result": "candidate",
+          "text": "−$282"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -162
+          },
+          "result": "candidate",
+          "text": "−$162"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -102
+          },
+          "result": "candidate",
+          "text": "−$102"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -72
+          },
+          "result": "clear",
+          "text": "−$72"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -87
+          },
+          "result": "clear",
+          "text": "−$87"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -95
+          },
+          "result": "clear",
+          "text": "−$95"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -99
+          },
+          "result": "clear",
+          "text": "−$99"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -101
+          },
+          "result": "candidate",
+          "text": "−$101"
+        },
+        {
+          "state": {
+            "width": 320,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "candidate",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 390,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "clear",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 355,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "clear",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 337,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "candidate",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 346,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "candidate",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 350,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "clear",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 348,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "clear",
+          "text": "−$100"
+        },
+        {
+          "state": {
+            "width": 347,
+            "locale": "en-US",
+            "value": -100
+          },
+          "result": "candidate",
+          "text": "−$100"
+        }
+      ],
+      "candidates": 3,
+      "target": {
+        "target": "main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "text": "−$100",
+        "box": {
+          "x": 20,
+          "y": 94,
+          "width": 142,
+          "height": 120
+        },
+        "chars": [
+          {
+            "char": "−",
+            "x": 20,
+            "y": 94,
+            "width": 29.5,
+            "height": 60
+          },
+          {
+            "char": "$",
+            "x": 20,
+            "y": 154,
+            "width": 35.5,
+            "height": 60
+          },
+          {
+            "char": "1",
+            "x": 55.5,
+            "y": 154,
+            "width": 35.5,
+            "height": 60
+          },
+          {
+            "char": "0",
+            "x": 91,
+            "y": 154,
+            "width": 35.5,
+            "height": 60
+          },
+          {
+            "char": "0",
+            "x": 126.5,
+            "y": 154,
+            "width": 35.5,
+            "height": 60
+          }
+        ],
+        "kind": "split-sign",
+        "separationPx": 60
+      },
+      "proof": {
+        "status": "fail",
+        "maxDrift": 0,
+        "counts": [
+          {
+            "char": "−",
+            "seen": 135,
+            "reference": 0,
+            "lost": 0
+          },
+          {
+            "char": "$",
+            "seen": 622,
+            "reference": 0,
+            "lost": 0
+          },
+          {
+            "char": "1",
+            "seen": 462,
+            "reference": 0,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 719,
+            "reference": 0,
+            "lost": 0
+          },
+          {
+            "char": "0",
+            "seen": 719,
+            "reference": 0,
+            "lost": 0
+          }
+        ]
+      },
+      "file": "failure-1.png",
+      "test": "failure-1.test.mjs"
+    }
+  ],
+  "unknown": [],
+  "dismissed": [],
+  "status": "fail"
+}

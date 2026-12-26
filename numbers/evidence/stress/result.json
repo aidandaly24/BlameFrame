@@ -1,0 +1,33 @@
+{
+  "stock": [],
+  "proof": {
+    "status": "fail",
+    "maxDrift": 0,
+    "counts": [
+      {
+        "char": "€",
+        "seen": 0,
+        "reference": 170,
+        "lost": 170
+      },
+      {
+        "char": "1",
+        "seen": 0,
+        "reference": 114,
+        "lost": 114
+      },
+      {
+        "char": "2",
+        "seen": 0,
+        "reference": 139,
+        "lost": 139
+      },
+      {
+        "char": "0",
+        "seen": 0,
+        "reference": 168,
+        "lost": 168
+      }
+    ]
+  }
+}

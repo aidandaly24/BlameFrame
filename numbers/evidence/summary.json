@@ -1,0 +1,412 @@
+{
+  "B6": {
+    "name": "report",
+    "fixed": true,
+    "stock": {
+      "ms": 3089,
+      "results": [],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 2798,
+      "n": 24,
+      "status": "clear",
+      "unknown": 0,
+      "results": []
+    }
+  },
+  "N7": {
+    "name": "home",
+    "fixed": false,
+    "stock": {
+      "ms": 3466,
+      "results": [
+        {
+          "width": 320,
+          "locale": "en-US",
+          "value": -9999,
+          "reason": "amount spans multiple lines",
+          "at": "main:nth-child(2) > section:nth-child(1) > div:nth-child(1) > p:nth-child(2)",
+          "text": "−$9,999",
+          "rect": [
+            20,
+            94,
+            29.5,
+            60
+          ],
+          "lines": [
+            [
+              20,
+              94,
+              29.5,
+              60
+            ],
+            [
+              20,
+              154,
+              191,
+              60
+            ]
+          ],
+          "example": 13,
+          "cases": [
+            13,
+            21,
+            22
+          ]
+        }
+      ],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 6182,
+      "n": 24,
+      "status": "fail",
+      "unknown": 0,
+      "results": [
+        {
+          "state": {
+            "width": 347,
+            "locale": "en-US",
+            "value": -100
+          },
+          "text": "−$100",
+          "kind": "split-sign",
+          "neighbor": {
+            "width": 348,
+            "locale": "en-US",
+            "value": -100
+          }
+        }
+      ]
+    },
+    "replay": {
+      "red": 1,
+      "green": 0,
+      "observed": true
+    },
+    "visible": true
+  },
+  "L2": {
+    "name": "store",
+    "fixed": false,
+    "stock": {
+      "ms": 2914,
+      "results": [
+        {
+          "width": 1200,
+          "locale": "de-DE",
+          "value": 599,
+          "reason": "different painted element over amount",
+          "at": "main:nth-child(2) > section:nth-child(3)",
+          "text": "599,00 ₹",
+          "rect": [
+            495,
+            120,
+            48.9,
+            17
+          ],
+          "other": "main:nth-child(2) > form:nth-child(4) > button",
+          "otherText": "🛒 Add to Cart",
+          "otherRect": [
+            495,
+            128,
+            210,
+            32
+          ],
+          "sample": [
+            499.9,
+            128.5
+          ],
+          "example": 0,
+          "cases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 3165,
+      "n": 24,
+      "status": "fail",
+      "unknown": 0,
+      "results": [
+        {
+          "state": {
+            "width": 1200,
+            "locale": "en-IN",
+            "value": 12
+          },
+          "text": "₹12.00",
+          "kind": "covered"
+        }
+      ]
+    },
+    "replay": {
+      "red": 1,
+      "green": 0,
+      "observed": true
+    },
+    "visible": true
+  },
+  "H5": {
+    "name": "home",
+    "fixed": true,
+    "stock": {
+      "ms": 3467,
+      "results": [],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 3467,
+      "n": 24,
+      "status": "clear",
+      "unknown": 0,
+      "results": []
+    }
+  },
+  "X3": {
+    "name": "store",
+    "fixed": true,
+    "stock": {
+      "ms": 3315,
+      "results": [],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 2812,
+      "n": 24,
+      "status": "clear",
+      "unknown": 0,
+      "results": []
+    }
+  },
+  "W9": {
+    "name": "report",
+    "fixed": false,
+    "stock": {
+      "ms": 2904,
+      "results": [
+        {
+          "width": 1280,
+          "locale": "de-DE",
+          "value": 12345678.9,
+          "reason": "text or icon overlaps amount",
+          "at": "main:nth-child(2) > section:nth-child(3) > b:nth-child(4)",
+          "text": "12.345.678,90 €",
+          "rect": [
+            970,
+            181,
+            95.9,
+            17
+          ],
+          "other": "main:nth-child(2) > section:nth-child(3) > b:nth-child(4)",
+          "otherText": "12.345.678,90",
+          "otherRect": [
+            970,
+            181,
+            79.3,
+            17
+          ],
+          "intersection": [
+            79.3,
+            17
+          ],
+          "example": 3,
+          "cases": [
+            3,
+            10,
+            23
+          ]
+        },
+        {
+          "width": 1280,
+          "locale": "de-DE",
+          "value": 12345678.9,
+          "reason": "amount exceeds ellipsis boundary",
+          "at": "main:nth-child(2) > section:nth-child(3) > b:nth-child(4)",
+          "text": "12.345.678,90 €",
+          "rect": [
+            1070.1,
+            181,
+            8.4,
+            17
+          ],
+          "other": "main:nth-child(2) > section:nth-child(3) > b:nth-child(4)",
+          "axis": "x",
+          "overflow": "hidden",
+          "px": 12.4,
+          "boundary": [
+            970,
+            181,
+            96,
+            17
+          ],
+          "scrollSize": [
+            108,
+            17
+          ],
+          "client": [
+            96,
+            17
+          ],
+          "example": 3,
+          "cases": [
+            3,
+            4,
+            10,
+            13,
+            22,
+            23
+          ]
+        },
+        {
+          "width": 1280,
+          "locale": "de-DE",
+          "value": 12345678.9,
+          "reason": "text or icon overlaps amount",
+          "at": "main:nth-child(2) > section:nth-child(4) > b:nth-child(4)",
+          "text": "12.345.678,90 €",
+          "rect": [
+            970,
+            227,
+            95.9,
+            17
+          ],
+          "other": "main:nth-child(2) > section:nth-child(4) > b:nth-child(4)",
+          "otherText": "12.345.678,90",
+          "otherRect": [
+            970,
+            227,
+            79.3,
+            17
+          ],
+          "intersection": [
+            79.3,
+            17
+          ],
+          "example": 3,
+          "cases": [
+            3,
+            10,
+            23
+          ]
+        },
+        {
+          "width": 1280,
+          "locale": "de-DE",
+          "value": 12345678.9,
+          "reason": "amount exceeds ellipsis boundary",
+          "at": "main:nth-child(2) > section:nth-child(4) > b:nth-child(4)",
+          "text": "12.345.678,90 €",
+          "rect": [
+            1070.1,
+            227,
+            8.4,
+            17
+          ],
+          "other": "main:nth-child(2) > section:nth-child(4) > b:nth-child(4)",
+          "axis": "x",
+          "overflow": "hidden",
+          "px": 12.4,
+          "boundary": [
+            970,
+            227,
+            96,
+            17
+          ],
+          "scrollSize": [
+            108,
+            17
+          ],
+          "client": [
+            96,
+            17
+          ],
+          "example": 3,
+          "cases": [
+            3,
+            4,
+            10,
+            13,
+            22,
+            23
+          ]
+        }
+      ],
+      "completed": 24,
+      "errors": 0
+    },
+    "probe": {
+      "ms": 9062,
+      "n": 24,
+      "status": "fail",
+      "unknown": 0,
+      "results": [
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000000
+          },
+          "text": "$10,000,000.00",
+          "kind": "clipped",
+          "neighbor": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999999
+          }
+        },
+        {
+          "state": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 10000000
+          },
+          "text": "$10,000,000.00",
+          "kind": "clipped",
+          "neighbor": {
+            "width": 1440,
+            "locale": "en-US",
+            "value": 9999999
+          }
+        }
+      ]
+    },
+    "replay": {
+      "red": 1,
+      "green": 0,
+      "observed": true
+    },
+    "visible": true
+  }
+}

@@ -62,7 +62,10 @@ try {
       count:unknown.length,findings:findings.map(({seed,state,neighbor,candidates,target,proof})=>({seed,state,neighbor,candidates,text:target.text,kind:target.kind,proof}))}))
     viewsById[id]={name,fixed,stock:{...stock,completed:log.length,errors:log.filter(x=>x.error).length},
       probe:{ms:test.ms,n:samples.length,status,unknown:unknown.length,results:findings.map(({state,target,neighbor})=>({state,text:target.text,kind:target.kind,neighbor}))}}
+    const tests=new Set()
     for (const item of findings) {
+      if (tests.has(item.test)) continue
+      tests.add(item.test)
       const file=resolve(dir,item.test)
       const attempt=target=>spawnSync(process.execPath,['--test',file],{encoding:'utf8',env:{...process.env,BF_URL:target},timeout:20000})
       const red=attempt(url), green=attempt(moneyURL(name,true))
@@ -74,6 +77,7 @@ try {
       viewsById[id].replay={red:red.status,green:green.status,observed:red.stdout.includes('UNREADABLE:')}
       await writeFile(join(dir,item.test+'.log'),red.stdout+'\n'+green.stdout)
     }
+    assert.equal(tests.size,fixed?0:1)
     await write(join(out,'findings.json'),stock)
   }
   await write(join(root,'summary.json'),viewsById)
